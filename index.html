@@ -605,7 +605,9 @@ const P = [
   {id:"kit",cat:"combo",m:"intl",l:399,r:649,en:["Digital product launch kit","Landing + Stripe checkout + delivery after payment + 5 promo graphics."]},
   {id:"va",cat:"va",m:"intl",l:10,r:15,u:{en:"/hour"},en:["Virtual assistant","Inbox, calendar, Canva, LinkedIn and admin support, in English or Spanish."]}
 ];
-for (const p of P) { p.stripe = p.stripe || ""; p.form = p.form || ""; }
+/* Links de pago de Stripe (cuenta Click and Go Global) */
+const STRIPE = {"tarjeta": "https://buy.stripe.com/9B600j9MO4lV1WUbMr9AA00","cartel": "https://buy.stripe.com/cNi28re348CbgROeYD9AA01","landing": "https://buy.stripe.com/aFafZh9MO19JgRObMr9AA02","empleo": "https://buy.stripe.com/cNifZh6ACf0z9pmdUz9AA03","cv": "https://buy.stripe.com/4gMfZh2km7y79pmaIn9AA04","cvcarta": "https://buy.stripe.com/fZu5kD7EGdWvfNK3fV9AA05","linkedin": "https://buy.stripe.com/bJe6oH0cef0z1WUg2H9AA06","menu": "https://buy.stripe.com/eVq6oH5wy2dN8li8Af9AA07","destacadas": "https://buy.stripe.com/eVqcN50cecSrcBycQv9AA08","feed": "https://buy.stripe.com/fZu4gz8IK2dNbxu2bR9AA09","identidad": "https://buy.stripe.com/dRm4gze344lVcBy5o39AA0a","google": "https://buy.stripe.com/28E8wPaQS7y745203J9AA0b","catalogo": "https://buy.stripe.com/5kQ5kD3oq8Cb4527wb9AA0c","pdf": "https://buy.stripe.com/eVq8wP6AC5pZfNK17N9AA0d","temporada": "https://buy.stripe.com/dRm14n9MOf0zeJG8Af9AA0e","arranque": "https://buy.stripe.com/7sY28r2km19J4522bR9AA0f","pro": "https://buy.stripe.com/8x24gze3419J0SQ6s79AA0g","completo": "https://buy.stripe.com/dRm00je34dWvfNKaIn9AA0h","resume": "https://buy.stripe.com/4gM8wPaQS4lVeJG7wb9AA0i","resumeli": "https://buy.stripe.com/fZu6oH9MO6u30SQaIn9AA0j","card": "https://buy.stripe.com/fZucN53oqcSr45217N9AA0k","stripe": "https://buy.stripe.com/5kQ4gz8IK9GfeJG4jZ9AA0l","kit": "https://buy.stripe.com/7sY7sLcZ0bOnbxubMr9AA0m"};
+for (const p of P) { p.stripe = p.stripe || STRIPE[p.id] || ""; p.form = p.form || ""; }
 
 /* ===== Qué incluye cada servicio (reverso de las tarjetas) =====
    inc: lo que incluye · t: tiempo de entrega · need: lo que nos mandas */
