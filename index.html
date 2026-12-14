@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Click and Go Global</title>
+<meta name="claude:search" content="Landing page bilingüe de un estudio de diseño, presencia digital y asistencia virtual. Estilo de portafolio oscuro con menú lateral, degradados en gris carbón y azul acero, tarjetas de servicios con íconos brillantes, catálogo con precios de promoción animado, proyectos, barra de datos, pasos, asistente personal, contenido útil, preguntas y formulario que arma un mensaje de WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1115;--bg2:#13161b;--panel:#181c22;--panel2:#1e232b;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --ink:#eef1f5;--muted:#9aa3ae;--dim:#6f7884;
+  --c1:#2b2f36;--c2:#4d6d91;--c3:#6c8fb3;--c4:#a9c1da;--c5:#dbe6f2;
+  --grad:linear-gradient(120deg,#7d9fc4 0%,#a9c1da 55%,#dbe6f2 100%);
+  --grad2:linear-gradient(135deg,#2b2f36 0%,#4d6d91 55%,#8fabc8 100%);
+  --glow:0 0 0 1px rgba(169,193,218,.25),0 12px 34px rgba(108,143,179,.35);
+  --ease:cubic-bezier(.2,.7,.2,1);--side:262px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eye{display:block;font:700 11.5px "Plus Jakarta Sans";letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px}
+.eye .g{background-image:linear-gradient(90deg,#8fabc8,#dbe6f2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--c4);outline-offset:3px}
+svg{flex:none}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;font:600 14px "Plus Jakarta Sans";color:#fff;transition:transform .3s var(--ease),box-shadow .3s,background .3s;overflow:hidden;isolation:isolate}
+.btn svg{width:17px;height:17px;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg.ar{transform:translateX(4px)}
+.btn.gr{background:var(--grad2);box-shadow:var(--glow)}
+.btn.gr::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .4s;z-index:-1}
+.btn.gr:hover::before{opacity:1}
+.btn.gr:hover{color:#10131a}
+.btn.gr::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{55%,100%{left:130%}}
+.btn.ol{background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.btn.ol:hover{border-color:var(--c3);background:rgba(108,143,179,.1)}
+.play{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 14px "Plus Jakarta Sans"}
+.play .pcir{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2)}
+.play .pcir::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--c3);animation:ping 2.4s ease-out infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.play svg{width:16px;height:16px;margin-left:2px}
+
+/* sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:26px 18px 0;z-index:40;overflow:hidden auto;scrollbar-width:none;transition:transform .45s var(--ease)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;padding:0 8px 22px}
+.mono{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--grad2);box-shadow:var(--glow);font:600 25px "Cormorant Garamond";font-style:italic;color:#fff}
+.brand b{display:block;font:800 14.5px "Plus Jakarta Sans";letter-spacing:.04em}
+.brand small{display:block;font-size:11.5px;color:var(--muted)}
+.nav{display:grid;gap:4px}
+.nav a{position:relative;display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:12px;text-decoration:none;font:500 14px Inter;color:var(--muted);transition:color .3s,background .3s}
+.nav a svg{width:19px;height:19px;stroke-width:1.6}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.nav a.on{color:#fff;background:linear-gradient(90deg,rgba(108,143,179,.28),rgba(108,143,179,.04));box-shadow:inset 0 0 0 1px rgba(169,193,218,.14)}
+.nav a.on svg{color:var(--c4)}
+.nav a.on::before{content:"";position:absolute;left:-18px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--grad)}
+.avail{margin:22px 4px 0;padding:18px;border-radius:16px;background:var(--grad2);position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.avail::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 18px rgba(255,255,255,.05)}
+.avail b{display:flex;align-items:center;gap:8px;font:700 15px "Plus Jakarta Sans"}
+.avail b i{width:8px;height:8px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(126,226,168,0)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
+.avail p{margin:8px 0 14px;font-size:12.5px;line-height:1.5;color:#e4ebf3}
+.avail .btn{width:100%;min-height:40px;background:rgba(15,17,21,.55);backdrop-filter:blur(4px);font-size:13px}
+.avail .btn:hover{background:rgba(15,17,21,.8)}
+.sbox{margin:16px 4px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.sbox small{display:block;font:700 10.5px "Plus Jakarta Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.lang{display:flex;background:rgba(255,255,255,.04);border-radius:10px;padding:3px}
+.lang button{flex:1;background:none;border:0;color:var(--muted);font:600 12.5px Inter;padding:7px;border-radius:8px;cursor:pointer;transition:all .3s}
+.lang button[aria-pressed=true]{background:var(--grad2);color:#fff}
+.soc{display:flex;gap:8px}
+.soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);color:var(--muted);transition:all .3s var(--ease)}
+.soc a:hover{color:#fff;border-color:var(--c3);transform:translateY(-3px);box-shadow:var(--glow)}
+.soc svg{width:16px;height:16px}
+.topo{margin-top:auto;height:220px;flex:none;opacity:.55;margin-inline:-18px}
+.topo path{fill:none;stroke:url(#tg);stroke-width:1;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 6s var(--ease) forwards}
+.topo path:nth-child(2n){animation-delay:.6s}.topo path:nth-child(3n){animation-delay:1.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* top bar (mobile) */
+.mtop{display:none}
+@media(max-width:1100px){
+  .side{transform:translateX(-102%);box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  .side.open{transform:none}
+  .mtop{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:35;padding:12px 18px;background:rgba(15,17,21,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .mtop .brand{padding:0}.mtop .mono{width:38px;height:38px;font-size:21px}
+  .mtop .btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:13px}
+  .burger{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:none;color:#fff;cursor:pointer}
+  .burger svg{width:20px;height:20px}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:39;opacity:0;pointer-events:none;transition:opacity .4s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+main{margin-left:var(--side)}
+@media(max-width:1100px){main{margin-left:0}}
+.in{max-width:1120px;margin:0 auto;padding:0 clamp(18px,3.4vw,44px)}
+.dtop{display:flex;justify-content:flex-end;align-items:center;gap:26px;padding:22px 0 0;font:500 13.5px Inter;color:var(--muted)}
+.dtop a{text-decoration:none;transition:color .3s}.dtop a:hover{color:#fff}
+.dtop .btn{min-height:40px;padding:0 16px;font-size:13px;color:#fff}
+@media(max-width:1100px){.dtop{display:none}}
+section{padding:70px 0;position:relative}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+.sh h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+.sh p{margin:8px 0 0;color:var(--muted);max-width:38em}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+
+/* hero */
+.hero{padding:40px 0 60px;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.hero .lead{font:500 clamp(17px,1.6vw,20px)/1.5 "Plus Jakarta Sans";margin:18px 0 6px;color:#dfe5ec}
+.hero .sub{color:var(--muted);max-width:34em;margin:0 0 28px}
+.promo{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;color:var(--c5);background:rgba(108,143,179,.12);border:1px solid rgba(169,193,218,.2);padding:6px 14px 6px 8px;border-radius:99px;margin-bottom:22px}
+.promo i{width:8px;height:8px;border-radius:50%;background:#7ee2a8;animation:pulse 2s infinite}
+.ctas{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.tools{margin-top:42px}
+.tools small{display:block;color:var(--dim);font-size:12.5px;margin-bottom:14px}
+.tools div{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.tools span{display:inline-flex;align-items:center;gap:8px;font:700 15px "Plus Jakarta Sans";color:#c9d1da;opacity:.75;transition:opacity .3s,color .3s}
+.tools span:hover{opacity:1;color:#fff}
+.tools svg{width:18px;height:18px}
+.hv{position:relative;justify-self:center;width:min(430px,92vw);aspect-ratio:1}
+.hv .orb{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#a9c1da 0%,#6c8fb3 35%,#3a4f69 70%,#2b2f36 100%);box-shadow:0 0 90px rgba(108,143,179,.45);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03);box-shadow:0 0 120px rgba(108,143,179,.6)}}
+.hv .ph{position:absolute;inset:12%;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.12)}
+.hv .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hv .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(169,193,218,.35);animation:spin 40s linear infinite}
+.hv .ring::before,.vis .ring::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--c4);box-shadow:0 0 16px var(--c4);top:12%;left:14%}
+.hv .ring::after{width:8px;height:8px;top:auto;bottom:8%;left:auto;right:22%;background:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hv .arc{position:absolute;inset:-6%;pointer-events:none}
+.hv .arc path{fill:none;stroke:url(#ag);stroke-width:2;stroke-linecap:round;stroke-dasharray:240 900;animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-1140}}
+.fc{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(24,28,34,.82);backdrop-filter:blur(10px);border:1px solid var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.4);animation:float 6s ease-in-out infinite}
+.fc b{display:block;font:800 22px "Plus Jakarta Sans";line-height:1}
+.fc small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.fc i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--grad2);font-style:normal}
+.fc i svg{width:18px;height:18px;color:#fff}
+.fc.a{right:-4%;bottom:10%}.fc.b{left:-6%;top:14%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.dots{position:absolute;width:90px;height:90px;background-image:radial-gradient(rgba(169,193,218,.5) 1.2px,transparent 1.2px);background-size:14px 14px;opacity:.5}
+.dots.d1{right:2%;top:2%}.dots.d2{left:-2%;bottom:0}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+.sc{position:relative;text-align:center;padding:30px 20px 24px;border-radius:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.sc::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(108,143,179,.22),transparent 55%);opacity:0;transition:opacity .4s}
+.sc:hover{transform:translateY(-8px);border-color:rgba(169,193,218,.35);box-shadow:0 26px 50px rgba(0,0,0,.45)}
+.sc:hover::before{opacity:1}
+.sc>*{position:relative}
+.ib{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 18px;border-radius:50%;background:var(--grad2);box-shadow:var(--glow);transition:transform .6s var(--ease)}
+.ib svg{width:26px;height:26px;color:#fff;stroke-width:1.6}
+.sc:hover .ib{transform:rotate(-12deg) scale(1.1)}
+.sc h3{font-size:17px;font-weight:700}
+.sc p{color:var(--muted);font-size:13.5px;margin:8px 0 16px;min-height:3em}
+.sc .lm{display:inline-flex;align-items:center;gap:6px;font:600 13px "Plus Jakarta Sans";color:var(--c4)}
+.sc .lm svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.sc:hover .lm svg{transform:translateX(4px)}
+
+/* catalog */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.tabs button{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--muted);border-radius:10px;padding:0 16px;min-height:40px;font:600 13px "Plus Jakarta Sans";cursor:pointer;transition:all .3s var(--ease)}
+.tabs button:hover{color:#fff;border-color:var(--c3)}
+.tabs button[aria-pressed=true]{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;perspective:1200px}
+.p{position:relative;opacity:0;transform:translateY(30px) scale(.97);transition:opacity .8s var(--ease),transform .8s var(--ease);perspective:1400px}
+.p.vis{opacity:1;transform:none}
+.fl{position:relative;display:grid;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.9,.3,1.05)}
+.p.on .fl{transform:rotateY(180deg)}
+.fc2{grid-area:1/1;position:relative;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:border-color .4s,box-shadow .45s}
+.fc2.bk{transform:rotateY(180deg);background:linear-gradient(160deg,#252b34,#161a20 70%);border-color:rgba(169,193,218,.28)}
+.p.vis:not(.on):hover .fr{border-color:rgba(169,193,218,.35);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.p.vis:not(.on):hover .fl{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);transition:transform .2s ease-out}
+.fr::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(108,143,179,.2),transparent 50%);opacity:0;transition:opacity .4s;pointer-events:none}
+.p:hover .fr::before{opacity:1}
+.fc2::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.p:hover .fr::after,.bk::after{transform:scaleX(1)}
+.fc2>*{position:relative}
+.p .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.p .ib{width:48px;height:48px;margin:0}
+.p .ib svg{width:21px;height:21px}
+.p:hover .ib{transform:rotate(-12deg) scale(1.08)}
+.off{position:relative;overflow:hidden;font:700 11px "Plus Jakarta Sans";letter-spacing:.06em;color:var(--c5);background:rgba(108,143,179,.16);border:1px solid rgba(169,193,218,.25);border-radius:99px;padding:5px 10px}
+.off::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.p .cat{display:inline-block;align-self:flex-start;font:600 11px Inter;color:var(--c4);border:1px solid rgba(169,193,218,.25);border-radius:6px;padding:2px 8px}
+.p h3{font-size:18px;font-weight:700;margin-top:4px}
+.p p{margin:0;color:var(--muted);font-size:13.5px}
+.fr p{flex:1}
+.pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pr b{font:800 28px "Plus Jakarta Sans";letter-spacing:-.02em}
+.pr s{position:relative;text-decoration:none;color:var(--dim);font-size:14px}
+.pr s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:var(--dim);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease) .5s}
+.p.vis .pr s::after{transform:scaleX(1)}
+.pr small{color:var(--muted);font-size:12.5px}
+.flip{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:42px;width:100%;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--c5);font:600 13px "Plus Jakarta Sans";cursor:pointer;transition:all .3s var(--ease)}
+.flip:hover{border-color:var(--c3);background:rgba(108,143,179,.12);color:#fff}
+.flip svg{width:16px;height:16px;transition:transform .6s var(--ease)}
+.flip:hover svg{transform:rotate(-180deg)}
+.p .btn{margin-top:10px;width:100%}
+.p .btn svg{width:18px;height:18px}
+.bk .bh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bk .bh b{font:700 13px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--c4)}
+.bk .x{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:none;color:#fff;cursor:pointer;transition:all .3s}
+.bk .x:hover{border-color:var(--c3);transform:rotate(-90deg)}
+.bk .x svg{width:16px;height:16px}
+.bk h3{font-size:16px;margin-top:2px}
+.bk ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px;font-size:13px;color:#d4dbe3;flex:1}
+.bk li{display:flex;gap:9px;align-items:flex-start;line-height:1.4}
+.bk li svg{width:15px;height:15px;color:var(--c4);margin-top:2px}
+.bk .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.bk .meta div{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.35}
+.bk .meta b{display:block;color:#fff;font:700 12.5px "Plus Jakarta Sans"}
+.p.on .bk li{animation:lin .5s var(--ease) both}
+.p.on .bk li:nth-child(2){animation-delay:.08s}.p.on .bk li:nth-child(3){animation-delay:.16s}.p.on .bk li:nth-child(4){animation-delay:.24s}.p.on .bk li:nth-child(5){animation-delay:.32s}.p.on .bk li:nth-child(6){animation-delay:.4s}
+.p.on .bk li{animation-delay:.25s}
+@keyframes lin{from{opacity:0;transform:translateX(12px)}}
+@media (prefers-reduced-motion:reduce){.fl{transition:none}}
+.note{font-size:12.5px;color:var(--dim);margin-top:20px}
+
+/* projects */
+.prj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.prj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pj{text-decoration:none;display:block}
+.pj .th{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s}
+.pj .th>svg{width:40%;transition:transform .6s var(--ease)}
+.pj .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pj .th .wm{font:600 clamp(22px,2.4vw,30px) "Cormorant Garamond";color:#fff;text-align:center;line-height:1;position:relative;transition:transform .6s var(--ease)}
+.pj .th .wm i{color:var(--c4)}
+.pj .th .wm small{display:block;font:600 9px Inter;letter-spacing:.5em;margin-top:6px;color:var(--c5)}
+.pj .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,12,16,.75));opacity:0;transition:opacity .4s}
+.pj .th .go{position:absolute;right:12px;bottom:12px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#111;transform:scale(.4);opacity:0;transition:all .4s var(--ease)}
+.pj .th .go svg{width:16px;height:16px}
+.pj:hover .th{transform:translateY(-6px);box-shadow:0 24px 44px rgba(0,0,0,.5)}
+.pj:hover .th>svg,.pj:hover .th img,.pj:hover .th .wm{transform:scale(1.07)}
+.pj:hover .th::after{opacity:1}.pj:hover .th .go{transform:none;opacity:1}
+.pj .tag{display:inline-block;margin:14px 0 6px;font:600 10.5px Inter;color:var(--c4);border:1px solid rgba(169,193,218,.25);border-radius:6px;padding:2px 8px}
+.pj b{display:block;font:700 15.5px "Plus Jakarta Sans"}
+.pj span.s{font-size:12.5px;color:var(--muted)}
+
+/* stats bar */
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:20px;background:var(--grad2);position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.bar::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--bx,20%) 50%,rgba(255,255,255,.18),transparent 60%);transition:background .2s}
+@media(max-width:760px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar div{position:relative;display:flex;align-items:center;gap:14px;padding:26px 24px}
+.bar div+div{border-left:1px solid rgba(255,255,255,.18)}
+@media(max-width:760px){.bar div:nth-child(3){border-left:0}.bar div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}}
+.bar svg{width:34px;height:34px;color:#fff;stroke-width:1.3}
+.bar b{display:block;font:800 clamp(22px,2.4vw,30px) "Plus Jakarta Sans";line-height:1}
+.bar small{display:block;font-size:12px;color:#e4ebf3;margin-top:4px}
+
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps .ln{position:absolute;left:12%;right:12%;top:52px;height:2px;background:var(--line);overflow:hidden}
+.steps .ln::after{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease) .2s}
+.steps.vis .ln::after{transform:scaleX(1)}
+@media(max-width:860px){.steps .ln{display:none}}
+.st{position:relative;text-align:center;padding:26px 18px;border-radius:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);counter-increment:s;transition:transform .5s var(--ease),border-color .4s}
+.st:hover{transform:translateY(-6px);border-color:rgba(169,193,218,.35)}
+.steps{counter-reset:s}
+.st::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--bg);border:1px solid rgba(169,193,218,.4);font:800 16px "Plus Jakarta Sans";color:var(--c4);box-shadow:0 0 0 6px var(--panel2)}
+.st h3{font-size:17px}.st p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+
+/* assistant */
+.va{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+@media(max-width:900px){.va{grid-template-columns:minmax(0,1fr)}}
+.pcard{position:relative;border-radius:24px;padding:3px;background:var(--grad);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.pcard .inr{position:relative;border-radius:21px;overflow:hidden;aspect-ratio:4/5;background:var(--panel)}
+.pcard img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.2s var(--ease)}
+.pcard:hover img{transform:scale(1.04)}
+.pcard .inr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,12,16,.85))}
+.pcard .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.pcard .cap b{display:block;font:800 20px "Plus Jakarta Sans"}
+.pcard .cap span{font-size:13px;color:var(--c5)}
+.pcard .sig{position:absolute;right:18px;bottom:16px;z-index:1;font:italic 600 30px "Cormorant Garamond";color:var(--c4)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.tasks li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--muted);transition:border-color .3s,transform .4s var(--ease)}
+.tasks li:hover{border-color:rgba(169,193,218,.35);transform:translateY(-3px)}
+.tasks li svg{width:18px;height:18px;color:var(--c4);margin-top:2px}
+.tasks li b{display:block;color:#fff;font:600 14px "Plus Jakarta Sans"}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{position:relative;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);transition:transform .4s var(--ease),border-color .4s}
+.plan:hover{transform:translateY(-4px);border-color:rgba(169,193,218,.4)}
+.plan:nth-child(2){background:linear-gradient(180deg,rgba(108,143,179,.22),var(--panel));border-color:rgba(169,193,218,.35)}
+.plan h3{font-size:15.5px}.plan span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.plan .pr b{font-size:24px}
+.va .btn{margin-top:22px}
+
+/* posts carousel */
+.car{position:relative}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,calc((100% - 32px)/3));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
+.track::-webkit-scrollbar{display:none}
+.po{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;min-height:250px;padding:22px;border-radius:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.po:hover{transform:translateY(-6px);border-color:rgba(169,193,218,.35)}
+.po .q{font:italic 600 46px/0.6 "Cormorant Garamond";color:var(--c3)}
+.po b{font:700 17px/1.3 "Plus Jakarta Sans";margin-top:14px}
+.po b em{font-style:normal;color:var(--c4)}
+.po small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
+.po ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px;font-size:13px;color:#c9d1da}
+.po li{display:flex;gap:8px;align-items:center}
+.po li svg{width:15px;height:15px;color:var(--c4)}
+.po.ph{justify-content:flex-end;color:#fff}
+.po.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .8s var(--ease)}
+.po.ph:hover img{transform:scale(1.05)}
+.po.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(10,12,16,.9))}
+.po.ph>*{position:relative;z-index:1}
+.po .ft{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:16px;font-size:12px;color:var(--muted)}
+.po .ft i{width:30px;height:30px;border-radius:50%;background:var(--grad2);display:grid;place-items:center;font:italic 600 15px "Cormorant Garamond";color:#fff}
+.arr{position:absolute;top:50%;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:#fff;display:grid;place-items:center;cursor:pointer;transform:translateY(-50%);z-index:2;transition:all .3s var(--ease)}
+.arr:hover{border-color:var(--c3);box-shadow:var(--glow)}
+.arr svg{width:18px;height:18px}
+.arr.l{left:-20px}.arr.r{right:-20px}
+@media(max-width:700px){.arr{display:none}.track{grid-auto-columns:82%}}
+
+/* faq */
+.faqw{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:40px}
+@media(max-width:860px){.faqw{grid-template-columns:minmax(0,1fr)}}
+details{border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px;padding:0 18px;transition:border-color .3s}
+details[open]{border-color:rgba(169,193,218,.3)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font:600 15px "Plus Jakarta Sans"}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.05);transition:transform .35s var(--ease),background .3s}
+summary i::before{content:"+";font-style:normal;color:var(--c4)}
+details[open] summary i{transform:rotate(45deg);background:var(--grad2)}
+details[open] summary i::before{color:#fff}
+details p{margin:0 0 16px;color:var(--muted);font-size:14px;animation:fin .4s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.8fr);border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+@media(max-width:980px){.ct{grid-template-columns:minmax(0,1fr)}}
+.ct .lf{position:relative;padding:32px;background:var(--grad2);overflow:hidden}
+.ct .lf::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 30px rgba(255,255,255,.04),0 0 0 60px rgba(255,255,255,.03)}
+.ct .lf .ib{margin:0 0 30px;background:rgba(255,255,255,.14);box-shadow:none;animation:float 5s ease-in-out infinite}
+.ct .lf h2{font-size:clamp(24px,2.4vw,30px);font-weight:800}
+.ct .lf p{color:#e4ebf3;font-size:13.5px;margin:10px 0 0}
+.ct form{padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+@media(max-width:520px){.ct form{grid-template-columns:minmax(0,1fr)}}
+.ct .full{grid-column:1/-1}
+.ct label span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.ct input,.ct select,.ct textarea{width:100%;font:15px Inter;color:#fff;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-height:46px;transition:border-color .3s,box-shadow .3s}
+.ct select option{color:#111}
+.ct textarea{min-height:96px;resize:vertical}
+.ct input:focus,.ct select:focus,.ct textarea:focus{outline:none;border-color:var(--c3);box-shadow:0 0 0 4px rgba(108,143,179,.18)}
+.ct .snd{justify-self:end}
+.ct .inf{padding:28px;display:grid;gap:18px;align-content:center;border-left:1px solid var(--line)}
+@media(max-width:980px){.ct .inf{border-left:0;border-top:1px solid var(--line)}}
+.ct .inf a,.ct .inf div{display:flex;gap:14px;align-items:center;text-decoration:none}
+.ct .inf i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);transition:all .3s}
+.ct .inf a:hover i{border-color:var(--c3);box-shadow:var(--glow)}
+.ct .inf i svg{width:18px;height:18px;color:var(--c4)}
+.ct .inf small{display:block;font-size:12px;color:var(--muted)}
+.ct .inf b{font:600 14px "Plus Jakarta Sans"}
+footer{padding:30px 0 40px;color:var(--dim);font-size:13px}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);z-index:30;transition:transform .3s var(--ease)}
+.float:hover{transform:scale(1.08)}
+.float svg{width:28px;height:28px}
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(600px circle at 85% 8%,rgba(108,143,179,.12),transparent 60%),radial-gradient(500px circle at 30% 60%,rgba(77,109,145,.08),transparent 60%)}
+.cursor{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(108,143,179,.10),transparent 65%);pointer-events:none;z-index:0;transition:transform .25s ease-out}
+@media(hover:none){.cursor{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.p{opacity:1;transform:none}.topo path{stroke-dashoffset:0}
+}
+
+/* logo */
+.wm2{flex-direction:column;align-items:center;gap:4px;padding:4px 8px 24px}
+.wm2 b{font:600 30px/1 "Cormorant Garamond",serif;letter-spacing:.01em;color:#eceff3;white-space:nowrap}
+.wm2 b i{color:var(--c4)}
+.wm2 small{display:flex;align-items:center;gap:10px;font:600 9.5px Inter;letter-spacing:.55em;color:#c9d1da;margin-right:-.55em}
+.wm2 small::before,.wm2 small::after{content:"";width:22px;height:1px;background:var(--c3)}
+.mtop .wm2{padding:0}.mtop .wm2 b{font-size:24px}
+/* sidebar más compacto */
+.side{padding-top:22px}
+.nav a{padding:9px 14px}
+.avail{margin-top:16px;padding:16px}
+.sbox{margin-top:12px;padding:12px 14px}
+.topo{height:150px;min-height:120px}
+/* foto de fondo en portada */
+.hero{position:relative}
+.hbg{position:absolute;inset:0 0 0 auto;width:62%;pointer-events:none;z-index:0}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.55;filter:grayscale(.3)}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(15,17,21,.6) 35%,rgba(15,17,21,.35) 70%,var(--bg) 100%),linear-gradient(0deg,var(--bg),transparent 30%,transparent 80%,var(--bg))}
+@media(max-width:860px){.hbg{width:100%}.hbg img{opacity:.35}}
+.hero .in{position:relative;z-index:1}
+/* banda con frase */
+.qb{position:relative;overflow:hidden;padding:0;margin:20px 0 40px}
+.qb>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.4)}
+.qb::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 35%,rgba(15,17,21,.55) 75%,rgba(15,17,21,.3)),linear-gradient(0deg,var(--bg),transparent 25%,transparent 75%,var(--bg))}
+.qb .in{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;padding-top:70px;padding-bottom:70px}
+@media(max-width:900px){.qb .in{grid-template-columns:minmax(0,1fr)}.qb>img{width:100%}}
+.qb blockquote{margin:0;position:relative;padding-left:52px;font:700 clamp(20px,2.3vw,28px)/1.35 "Plus Jakarta Sans";letter-spacing:-.01em}
+.qb blockquote::before{content:"\201C";position:absolute;left:0;top:-18px;font:600 80px "Cormorant Garamond";color:var(--c4)}
+.qb blockquote em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.vals div{padding:6px 12px;border-left:1px solid var(--line2);font-size:12.5px;color:var(--muted)}
+.vals div:first-child{border-left:0}
+.vals svg{width:30px;height:30px;color:var(--c4);display:block;margin:0 auto 10px}
+.vals b{display:block;color:#fff;font:700 13px "Plus Jakarta Sans";margin-bottom:2px}
+.side>*{flex-shrink:0}
+.side .topo{flex-shrink:1}
+
+/* portada: sin encimarse */
+.hero .in{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:44px}
+.hero h1{font-size:clamp(36px,4.3vw,60px)}
+.hv{width:min(380px,100%)}
+.fc.a{right:0;bottom:4%}.fc.b{left:0;top:6%}
+.fc{padding:10px 14px}.fc b{font-size:19px}
+@media(max-width:860px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+  .hv{width:min(320px,82vw);margin-top:10px}
+  .hero h1{font-size:clamp(34px,9vw,48px)}
+  .dots{display:none}
+  .sh{flex-direction:column;align-items:flex-start}
+  .ct form,.ct .lf,.ct .inf{padding:22px}
+  .vals{grid-template-columns:minmax(0,1fr);gap:14px}.vals div{border:0}
+}
+@media(max-width:520px){.fc{transform:scale(.88)}.bar div{padding:18px 14px;gap:10px}.bar svg{width:26px;height:26px}.tools div{gap:10px 18px}.tools span{font-size:13px}}
+.mtop{min-height:64px}.mtop .wm2 b{font-size:22px}.mtop .wm2 small{font-size:8px;letter-spacing:.45em;gap:6px}.mtop .wm2 small::before,.mtop .wm2 small::after{width:14px}
+.hv .arc{inset:auto;left:-6%;top:-6%;width:112%;height:112%;overflow:visible}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#4d6d91"/><stop offset="1" stop-color="#a9c1da"/></linearGradient>
+  <linearGradient id="ag" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a9c1da" stop-opacity="0"/><stop offset="1" stop-color="#dbe6f2"/></linearGradient>
+</defs></svg>
+
+<div class="mtop">
+  <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand wm2" href="#inicio" aria-label="Click and Go Global"><b>Click <i>&amp;</i> Go</b><small>GLOBAL</small></a>
+  <a class="btn gr" href="#contacto"><span data-t="navBtn"></span></a>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<aside class="side" id="side">
+  <a class="brand wm2" href="#inicio" aria-label="Click and Go Global"><b>Click <i>&amp;</i> Go</b><small>GLOBAL</small></a>
+  <nav class="nav" id="links" aria-label="Secciones"></nav>
+  <div class="avail"><b><i></i><span data-t="avT"></span></b><p data-t="promo"></p><a class="btn" id="avBtn" href="#" target="_blank" rel="noopener"><span data-t="avB"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="sbox"><small data-t="langT"></small><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="les">Español</button><button type="button" id="len">English</button></div></div>
+  <div class="sbox"><small data-t="follow"></small><div class="soc">
+    <a href="https://instagram.com/clickandgoglobal" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a href="https://www.facebook.com/clickngoglobal" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+    <a href="https://www.linkedin.com/in/brenda-martinez-13b2b8129" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5h-3V20h3zM5 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.5 13.3c0-3-1.6-4.9-4.2-4.9-1.4 0-2.4.7-2.9 1.5V8.5h-3V20h3v-6c0-1.5.7-2.6 2-2.6s1.9 1 1.9 2.6v6h3.2z"/></svg></a>
+    <a id="sideWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"></a>
+  </div></div>
+  <svg class="topo" viewBox="0 0 262 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 200 C40 150 90 210 140 160 S230 120 280 150"/><path d="M-10 175 C50 120 100 185 150 135 S235 95 280 120"/><path d="M-10 150 C40 100 110 160 160 110 S240 70 280 92"/><path d="M-10 125 C60 80 110 132 170 86 S245 50 280 64"/><path d="M-10 100 C50 60 120 105 175 62 S250 30 280 38"/><path d="M60 220 C80 190 120 200 130 220"/><path d="M150 220 C170 180 220 195 240 220"/><circle cx="200" cy="150" r="3" fill="#a9c1da"/>
+  </svg>
+</aside>
+
+<main>
+<div class="in dtop"><a href="#servicios" data-t="navS"></a><a href="#trabajos" data-t="navW"></a><a href="#asistente" data-t="navA"></a><a href="#faq" data-t="navF"></a><a class="btn gr" href="#contacto"><span data-t="talk"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></a></div>
+
+<header class="hero" id="inicio"><div class="hbg" aria-hidden="true"><img src="hero.jpg" alt="" width="900" height="1600"></div><div class="in">
+  <div>
+    <span class="promo rv"><i></i><span data-t="promoS"></span></span>
+    <span class="eye rv"><span class="g" data-t="hello"></span></span>
+    <h1 class="rv" data-h="h1"></h1>
+    <p class="lead rv" data-h="lead"></p>
+    <p class="sub rv" data-t="sub"></p>
+    <div class="ctas rv">
+      <a class="btn gr" href="#catalogo"><span data-t="cta1"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="play" href="#trabajos"><span class="pcir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span data-t="cta2"></span></a>
+    </div>
+    <div class="tools rv"><small data-t="toolsT"></small><div id="tools"></div></div>
+  </div>
+  <div class="hv rv" aria-hidden="true">
+    <div class="dots d1"></div><div class="dots d2"></div>
+    <div class="orb"></div>
+    <div class="ph"><img src="brenda.jpg" alt="" width="900" height="1200"></div>
+    <div class="ring"></div>
+    <svg class="arc" viewBox="0 0 100 100"><path d="M50 2 a48 48 0 1 1 -0.1 0"/></svg>
+    <div class="fc a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11L10 21.5l8.5-11H12z"/></svg></i><span><b>24–72 h</b><small data-t="fcA"></small></span></div>
+    <div class="fc b"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></i><span><b>ES · EN</b><small data-t="fcB"></small></span></div>
+  </div>
+</div></header>
+
+<div class="in"><div class="sep"></div></div>
+
+<section id="servicios"><div class="in">
+  <div class="sh rv"><div><span class="eye"><span class="g" data-t="eyeS"></span></span><h2 data-h="sTitleN"></h2></div></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="catalogo" style="padding-top:20px"><div class="in">
+  <div class="sh rv"><div><span class="eye"><span class="g" data-t="eyeC"></span></span><h2 data-h="cTitleN"></h2><p data-t="sLead"></p></div></div>
+  <div class="tabs rv" id="tabs" role="group" aria-label="Categorías"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-t="sNote"></p>
+</div></section>
+
+<section id="trabajos"><div class="in">
+  <div class="sh rv"><div><span class="eye"><span class="g" data-t="eyeP"></span></span><h2 data-h="pTitleN"></h2></div><a class="btn ol" href="https://instagram.com/clickandgoglobal" target="_blank" rel="noopener"><span data-t="seeAll"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="prj" id="prj"></div>
+  <div class="bar rv" id="bar" style="margin-top:46px"></div>
+</div></section>
+
+<section id="como" style="padding-top:20px"><div class="in">
+  <div class="sh rv" style="justify-content:center;text-align:center"><div><span class="eye"><span class="g" data-t="eyeHow"></span></span><h2 data-h="hTitleN"></h2><p data-t="hLead" style="margin-inline:auto"></p></div></div>
+  <div class="steps rv" id="steps"></div>
+</div></section>
+
+<section id="asistente"><div class="in va">
+  <div class="pcard rv"><div class="inr"><img src="brenda.jpg" alt="Brenda, fundadora de Click and Go Global" width="900" height="1200" loading="lazy"><div class="cap"><b>Brenda</b><span data-t="photoR"></span></div><span class="sig">Brenda</span></div></div>
+  <div class="rv">
+    <span class="eye"><span class="g" data-t="eyeA"></span></span>
+    <h2 data-h="aTitleN" style="font-size:clamp(26px,3vw,36px);font-weight:800"></h2>
+    <p data-t="aLead" style="color:var(--muted);margin:12px 0 0"></p>
+    <ul class="tasks" id="tasks"></ul>
+    <div class="plans" id="plans"></div>
+    <a class="btn gr" id="vaBtn" href="#" target="_blank" rel="noopener"><span data-t="askVA"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div></section>
+
+<section id="contenido" style="padding-top:20px"><div class="in">
+  <div class="sh rv" style="justify-content:center;text-align:center"><div><span class="eye"><span class="g" data-t="eyeB"></span></span><h2 data-h="bTitleN"></h2></div></div>
+  <div class="car rv"><button class="arr l" type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="track" id="track"></div><button class="arr r" type="button" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="in faqw">
+  <div class="rv"><span class="eye"><span class="g" data-t="eyeF"></span></span><h2 data-h="fTitleN" style="font-size:clamp(26px,3vw,36px);font-weight:800"></h2></div>
+  <div class="rv" id="faqs"></div>
+</div></section>
+
+<section class="qb"><img src="banda.jpg" alt="" loading="lazy" width="675" height="1200"><div class="in">
+  <blockquote class="rv" data-h="qbT"></blockquote>
+  <div class="vals rv" id="vals"></div>
+</div></section>
+
+<section id="contacto" style="padding-top:10px"><div class="in"><div class="ct rv">
+  <div class="lf"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span><h2 data-h="kTitleN"></h2><p data-t="kLead"></p></div>
+  <form id="form" novalidate>
+    <label><span data-t="fName"></span><input id="fn" autocomplete="name"></label>
+    <label><span data-t="fBiz"></span><input id="fb" autocomplete="organization"></label>
+    <label class="full"><span data-t="fSvc"></span><select id="fs"></select></label>
+    <label class="full"><span data-t="fMsg"></span><textarea id="fm"></textarea></label>
+    <a class="btn gr snd full" id="send" href="#" target="_blank" rel="noopener" style="justify-self:end"><span data-t="fSend"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></a>
+  </form>
+  <div class="inf">
+    <a id="infWa" href="#" target="_blank" rel="noopener"><i></i><span><small>WhatsApp</small><b data-t="infWa"></b></span></a>
+    <a href="https://instagram.com/clickandgoglobal" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i><span><small>Instagram</small><b>@clickandgoglobal</b></span></a>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span><small data-t="locT"></small><b data-t="loc"></b></span></div>
+  </div>
+</div></div></section>
+
+<footer><div class="in"><span>© <span id="yr"></span> Click and Go Global</span><span data-t="foot"></span></div></footer>
+</main>
+<a class="float" id="float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"></a>
+<script>
+{
+/* ================= CONFIGURACIÓN =================
+   whatsapp: tu número (52 + 10 dígitos).
+   En cada producto: stripe = tu Payment Link de Stripe; form = link del formulario de ese producto.
+   Si stripe está vacío, el botón abre WhatsApp con el producto ya escrito. */
+const CFG = {
+  whatsapp: "525548084046",
+  promoHasta: { es: "31 de enero", en: "January 31" }
+};
+
+const P = [
+  // id, cat, mercado (mx | intl), lanzamiento, regular, unidad, stripe, form
+  {id:"cartel",cat:"pres",m:"mx",l:199,r:299,es:["Cartel QR de reseñas","Diseño con tu marca y QR directo a tus reseñas de Google, listo para imprimir."]},
+  {id:"tarjeta",cat:"pres",m:"mx",l:449,r:699,u:{es:"+ $299/año",en:""},es:["Tarjeta digital interactiva","WhatsApp, redes, ubicación, servicios y QR en un solo link."]},
+  {id:"landing",cat:"pres",m:"mx",l:1499,r:2499,u:{es:"+ $499/año"},es:["Landing page","Tu página de una sección con servicios, fotos, mapa y botón de WhatsApp."]},
+  {id:"menu",cat:"pres",m:"mx",l:599,r:899,u:{es:"+ $299/año"},es:["Menú digital con QR","Menú web fácil de actualizar y cartel QR para tus mesas."]},
+  {id:"destacadas",cat:"pres",m:"mx",l:249,r:349,es:["Portadas de destacadas","8 íconos con los colores de tu marca para Instagram."]},
+  {id:"feed",cat:"pres",m:"mx",l:449,r:699,es:["Plantillas de feed","9 diseños editables en Canva para que publiques tú."]},
+  {id:"identidad",cat:"dis",m:"mx",l:1499,r:2499,es:["Identidad visual básica","Logo sencillo, paleta de colores, tipografías y mini manual de marca."]},
+  {id:"google",cat:"dis",m:"mx",l:399,r:599,es:["Perfil de Negocio de Google","Creado u optimizado: fotos, horario, servicios y categorías."]},
+  {id:"catalogo",cat:"dis",m:"mx",l:399,r:599,es:["Catálogo de WhatsApp Business","Tus productos con fotos, descripción y precio."]},
+  {id:"pdf",cat:"dis",m:"mx",l:549,r:799,es:["Catálogo o menú en PDF","Diseño profesional para enviar por WhatsApp o imprimir."]},
+  {id:"contenido",cat:"dis",m:"mx",l:1500,r:2200,u:{es:"/mes"},es:["Contenido mensual","12 posts y 8 historias diseñados con tu identidad."]},
+  {id:"temporada",cat:"dis",m:"mx",l:399,r:599,es:["Kit de temporada","3 posts y un cartel para San Valentín, Día de las Madres, Buen Fin o Navidad."]},
+  {id:"cv",cat:"prof",m:"mx",l:299,r:449,es:["CV profesional","CV que pasa los filtros de reclutamiento, en PDF y editable."]},
+  {id:"cvcarta",cat:"prof",m:"mx",l:449,r:649,es:["CV + carta de presentación","Tu CV más una carta que adaptas a cada vacante."]},
+  {id:"linkedin",cat:"prof",m:"mx",l:549,r:799,es:["Perfil de LinkedIn","Titular, Acerca de, experiencia, aptitudes y portada."]},
+  {id:"empleo",cat:"prof",m:"mx",l:899,r:1399,es:["Paquete Empleo","CV + carta + LinkedIn y una guía corta para postularte."]},
+  {id:"arranque",cat:"combo",m:"mx",l:599,r:899,es:["Combo Arranque Digital","Tarjeta digital + cartel QR de reseñas."]},
+  {id:"pro",cat:"combo",m:"mx",l:999,r:1499,es:["Combo Presencia Pro","Tarjeta + cartel de reseñas + destacadas + 3 QR."]},
+  {id:"completo",cat:"combo",m:"mx",l:3499,r:5499,es:["Combo Negocio Completo","Identidad visual + landing + tarjeta + cartel + destacadas."]},
+  {id:"resume",cat:"prof",m:"intl",l:49,r:79,en:["Resume (US format)","One-page, ATS-friendly resume in PDF and editable format."]},
+  {id:"resumeli",cat:"prof",m:"intl",l:119,r:179,en:["Resume + LinkedIn makeover","Resume, headline, About, experience and banner."]},
+  {id:"card",cat:"pres",m:"intl",l:59,r:99,u:{en:"+ $39/yr"},en:["Digital business card","All your links, contact and QR code in one page."]},
+  {id:"stripe",cat:"pres",m:"intl",l:299,r:449,en:["Landing page + Stripe checkout","Sell your service or product with a payment button and thank-you page."]},
+  {id:"kit",cat:"combo",m:"intl",l:399,r:649,en:["Digital product launch kit","Landing + Stripe checkout + delivery after payment + 5 promo graphics."]},
+  {id:"va",cat:"va",m:"intl",l:10,r:15,u:{en:"/hour"},en:["Virtual assistant","Inbox, calendar, Canva, LinkedIn and admin support, in English or Spanish."]}
+];
+for (const p of P) { p.stripe = p.stripe || ""; p.form = p.form || ""; }
+
+/* ===== Qué incluye cada servicio (reverso de las tarjetas) =====
+   inc: lo que incluye · t: tiempo de entrega · need: lo que nos mandas */
+const D = {
+  cartel:{es:[["Diseño con tu logo y colores","QR directo a tus reseñas de Google","Archivo PDF listo para imprimir (carta y media carta)","Versión para historia de Instagram"],"24 h","Tu logo y el link de tu negocio en Google"]},
+  tarjeta:{es:[["Página con tu foto o logo y tus datos","Botones a WhatsApp, llamada, redes y ubicación","Sección de servicios y galería","Código QR y opción de guardar contacto","Hospedaje el primer año incluido"],"24 a 48 h","Logo, fotos, datos de contacto y servicios"]},
+  landing:{es:[["Página de una sección con tu marca","Servicios, fotos, reseñas y preguntas","Mapa, horario y botón de WhatsApp","Se ve bien en celular y computadora","Hospedaje el primer año incluido"],"2 a 3 días","Logo, textos o ideas, fotos y datos"]},
+  menu:{es:[["Menú web por categorías con fotos","Fácil de actualizar precios","Cartel QR para tus mesas","Botón de pedidos por WhatsApp"],"48 h","Tu menú actual, fotos y logo"]},
+  destacadas:{es:[["8 portadas para destacadas de Instagram","Íconos con los colores de tu marca","Archivos PNG listos para subir"],"24 h","Tu logo, colores y temas de tus destacadas"]},
+  feed:{es:[["9 plantillas editables en Canva","Posts, frases y promociones","Con tu tipografía y colores","Guía corta para editarlas"],"48 h","Tu logo, colores y estilo que te gusta"]},
+  identidad:{es:[["Logo principal y versión corta","Paleta de colores y tipografías","Mini manual de marca en PDF","Archivos PNG, SVG y PDF"],"3 a 5 días","Nombre, giro, referencias que te gusten"]},
+  google:{es:[["Alta o mejora de tu perfil en Google","Categorías, horario y servicios","Fotos y descripción optimizadas","Link para pedir reseñas"],"48 h","Acceso a tu correo de Google y fotos"]},
+  catalogo:{es:[["Hasta 20 productos en WhatsApp Business","Foto, nombre, descripción y precio","Colecciones ordenadas","Mensaje de bienvenida y respuestas rápidas"],"48 h","Fotos y lista de productos con precios"]},
+  pdf:{es:[["Diseño de catálogo o menú en PDF","Hasta 8 páginas con tu marca","Listo para WhatsApp e imprimir"],"48 a 72 h","Productos, precios, fotos y logo"]},
+  contenido:{es:[["12 posts y 8 historias al mes","Diseño con tu identidad visual","Textos para cada publicación","Calendario de publicación"],"Cada mes","Promociones y temas del mes"]},
+  temporada:{es:[["3 posts y un cartel de temporada","San Valentín, Madres, Buen Fin o Navidad","Textos listos para publicar"],"48 h","Tu promoción y fechas"]},
+  cv:{es:[["CV de 1 a 2 páginas","Formato que pasa filtros de reclutamiento","Redacción de logros y perfil","PDF y versión editable"],"48 h","Tu CV actual o tu experiencia y la vacante"]},
+  cvcarta:{es:[["Todo lo del CV profesional","Carta de presentación adaptable","Tips para personalizarla por vacante"],"48 a 72 h","Tu CV actual y vacantes que te interesan"]},
+  linkedin:{es:[["Titular y Acerca de que venden","Experiencia y aptitudes ordenadas","Portada con tu marca personal","Tips para que te encuentren reclutadores"],"48 a 72 h","Link de tu perfil y tu CV"]},
+  empleo:{es:[["CV profesional en PDF y editable","Carta de presentación","Perfil de LinkedIn optimizado","Guía corta para postularte"],"3 a 4 días","Tu CV actual, perfil y vacantes"]},
+  arranque:{es:[["Tarjeta digital interactiva","Cartel QR de reseñas","Mismo diseño en ambos"],"48 h","Logo, datos, servicios y link de Google"]},
+  pro:{es:[["Tarjeta digital interactiva","Cartel QR de reseñas","8 portadas de destacadas","3 códigos QR extra (menú, pagos, wifi…)"],"3 días","Logo, datos, servicios y links"]},
+  completo:{es:[["Identidad visual básica","Landing page con hospedaje 1 año","Tarjeta digital y cartel de reseñas","Portadas de destacadas"],"7 a 10 días","Nombre, giro, fotos y datos"]},
+  resume:{en:[["One-page US-format resume","ATS-friendly layout and keywords","Achievement-focused bullet points","PDF and editable file"],"24–48 h","Your current resume and target role"]},
+  resumeli:{en:[["ATS-friendly resume","LinkedIn headline and About","Experience and skills rewritten","Custom LinkedIn banner"],"2–3 days","Your resume, LinkedIn link and target roles"]},
+  card:{en:[["One-page digital business card","Call, email, WhatsApp and social buttons","QR code and save-contact button","First year of hosting included"],"24–48 h","Logo or photo, contact info and links"]},
+  stripe:{en:[["One-page landing with your brand","Stripe Payment Link connected","Thank-you page after payment","Mobile-friendly, hosting for 1 year"],"3–5 days","Your offer, prices and Stripe access"]},
+  kit:{en:[["Sales landing page","Stripe checkout connected","Automatic delivery after payment","5 promo graphics for social media"],"5–7 days","Your product, price and brand assets"]},
+  va:{en:[["Inbox and calendar management","Canva and LinkedIn support","Research and admin tasks","Weekly check-in, monthly report"],"Flexible","Your task list and tool access"]}
+};
+
+const VA = {
+  es:[["Correo","Ordeno tu bandeja, respondo y doy seguimiento"],["Agenda y citas","Confirmo, reprogramo y te recuerdo tus pendientes"],["Mensajes","Contesto WhatsApp e Instagram en tu horario"],["Redes","Publico tu contenido y respondo comentarios"],["Clientes","Llevo tu lista de clientes y pedidos en orden"],["Cotizaciones y cobros","Preparo cotizaciones y doy seguimiento a pagos"],["Investigación","Busco proveedores, precios y opciones por ti"],["Documentos","Organizo tu Drive, presentaciones y formatos en Canva"],["Reservaciones y trámites","Agendo reservaciones y trámites en línea"]],
+  en:[["Inbox","I sort, reply and follow up on your email"],["Calendar","I book, confirm and reschedule your meetings"],["Messages","I answer WhatsApp, Instagram and LinkedIn messages"],["Social media","I schedule posts and reply to comments"],["Clients","I keep your client list and orders organized"],["Quotes & invoices","I prepare quotes and follow up on payments"],["Research","I find suppliers, prices and options for you"],["Documents","I organize your Drive, decks and Canva files"],["Bookings","I handle online bookings and errands"]]
+};
+const PLANS = {
+  es:[["10 horas al mes","Ideal para arrancar a delegar",1500,1900],["20 horas al mes","Mensajes, agenda y redes",2700,3500],["40 horas al mes","Tu mano derecha, casi medio tiempo",4900,6500]],
+  en:[["10 hours / month","Start delegating",100,150],["20 hours / month","Inbox, calendar and social",190,290],["40 hours / month","Your right hand, part-time",370,560]]
+};
+
+
+const T = {
+ es:{navS:"Servicios",navH:"Cómo funciona",navA:"Asistente",navF:"Preguntas",navC:"Contacto",navBtn:"Cotizar",hq:"Tu imagen habla antes que tú ♡",
+  profT:"Diseño <span>|</span> Presencia digital · Asistencia",profL:"Ayudo a negocios y profesionistas a verse profesionales en internet, con trato humano y entregas rápidas.",profB1:"Escríbeme",profB2:"Ver servicios",
+  profList:[["Atención personalizada","va"],["Diseño a tu medida","palette"],["Entregas en 24 a 72 h","bolt"],["Acompañamiento por WhatsApp","heart"]],
+  dirT:"Mis servicios",dirAll:"Todos",dirAll2:"Ver todo",
+  circs:[["Tarjetas digitales","card","pres"],["Landing pages","web","pres"],["Identidad visual","palette","dis"],["CVs y LinkedIn","cv","prof"],["Combos","gift","combo"]],
+  abT:"Sobre mí",abB:"Conóceme",abList:["Diseño editorial y de marca","Atención en español e inglés","Entregas de 24 a 72 horas","Equipo para delegar tus pendientes"],
+  poT:"Contenido útil",
+  posts:[["d","3 claves de una marca <em>profesional</em>","",["Logo claro","Colores constantes","Fotos de calidad"]],["ph","Tu imagen habla <em>antes que tú</em>","",[]],["b","Checklist de tu perfil de negocio","",["Foto de perfil","Bio clara","Link a WhatsApp","Reseñas","Horario"]],["l","¿Por qué necesitas una landing?","confianza · ventas · 24/7",[]]],
+  vcT:"Asistente personal",vcB:"Agendar",vcList:["Correo y agenda","Redes sociales","Atención a clientes","Reporte mensual"],
+  stT:"Por qué elegirnos",stats:[["24–72 h","de entrega"],["2","rondas de cambios incluidas"],["ES · EN","atención bilingüe"],["100%","en línea, sin llamadas"]],
+  exT:"Trabajos de ejemplo",
+  qbT:"Tu negocio no necesita ser perfecto para empezar. Necesita <em>verse profesional</em>.",
+  vals:[["bolt","Rapidez","entregas en días"],["diamond","Imagen","que da confianza"],["heart","Trato humano","de principio a fin"]],
+  follow:"Síguenos",badge:"Diseño · Presencia · Asistencia · ",explore:"Ver catálogo",kSig:"Hagámoslo juntos",
+  promo:"Agenda de enero abierta · precios de apertura hasta el "+CFG.promoHasta.es,
+  eyeH:"Diseño · Presencia digital · Asistencia",
+  h1:"Tu negocio, <em>profesional.</em>",
+  sub:"Tarjetas digitales, landings, identidad visual, CVs y asistencia personal. Hecho por personas, entregado rápido y con trato directo.",
+  cta1:"Ver servicios",cta2:"Ver ejemplos",
+  feat:[["Entrega en 24 a 72 h","clock"],["Diseño a tu medida","pen"],["Pago seguro","shield"],["Español e inglés","globe"]],
+  mockN:"Tu negocio",mock:"Consultorio · Spa · Restaurante",mockMap:"Cómo llegar",mockRev:"Déjanos tu reseña",
+  t1a:"Pedido entregado",t1b:"Tarjeta digital",t2a:"Nueva reseña",t2b:"Google · 5 estrellas",
+  mq:["Tarjetas digitales","Landing pages","Identidad visual","Carteles QR de reseñas","CVs y LinkedIn","Contenido mensual","Asistente personal","Perfil de Google"],
+  eyeS:"Nuestros servicios",sTitle:"Todo lo que tu negocio necesita para <em>verse bien</em>",
+  archs:[["pres","Presencia digital","Tarjetas, QR, landings y menús."],["dis","Diseño y contenido","Identidad visual, catálogos y posts."],["prof","Profesionistas","CVs, cartas y perfiles de LinkedIn."],["combo","Combos","Paquetes con precio especial."]],
+  eyeC:"Catálogo",cTitle2:"Precios <em>claros</em>, sin sorpresas",
+  sLead:"Elige lo que necesitas, paga en línea y llena un formulario corto. Nosotros hacemos el resto.",
+  sNote:"Precios en pesos mexicanos. Los precios de apertura son por tiempo limitado.",
+  tabs:{all:"Todo",pres:"Presencia digital",dis:"Diseño y contenido",prof:"Profesionistas",combo:"Combos",va:"Asistente"},
+  cats:{pres:"Presencia digital",dis:"Diseño y contenido",prof:"Profesionistas",combo:"Combo",va:"Asistente"},
+  buy:"Comprar",ask:"Pedir por WhatsApp",
+  eyeHow:"Cómo funciona",hTitle:"Cuatro pasos y <em>listo</em>",hLead:"Sin llamadas ni esperas. Todo en línea.",
+  steps:[["Elige","Escoge tu servicio o combo en el catálogo."],["Paga","Pago seguro con tarjeta y comprobante al instante."],["Cuéntanos","Llenas un formulario corto con lo que necesitamos."],["Recibe","Entrega por WhatsApp o correo, con 2 rondas de cambios."]],
+  eyeA:"Asistente personal",aTitle:"Delega lo que te <em>quita tiempo</em>",aLead:"Soy Brenda. Mi equipo y yo nos encargamos de tus pendientes en el horario que elijas, con reporte cada mes.",photo:"Brenda · Fundadora",askVA:"Quiero una asistente",
+  eyeP:"Ejemplos",pTitle:"Así se ve nuestro <em>trabajo</em>",pLead:"Plantillas reales con datos de ejemplo.",
+  demos:[["Tarjeta digital","Consultorio de fisioterapia","https://claude.ai/artifact/9fNYwJUpkTCSyC9NtKbxDv","card"],["Landing page","Spa y bienestar","https://claude.ai/artifact/JbfjU3fA8vppYaoeAykf6X","web"]],
+  eyeF:"Preguntas",fTitle:"Lo que más nos <em>preguntan</em>",
+  faq:[["¿Cuánto tarda la entrega?","Carteles, QR y tarjetas en 24 horas. Landings e identidad visual en 2 a 3 días hábiles, a partir de que recibimos tu información."],["¿Qué necesito mandar?","Después de pagar te llega un formulario con lo necesario para tu servicio: logo, colores, datos de contacto, fotos o tu experiencia laboral, según el caso."],["¿Puedo pedir cambios?","Sí. Cada servicio incluye 2 rondas de cambios. Los cambios extra cuestan $100."],["¿Qué es la renovación anual?","Tu tarjeta, menú o landing vive en internet. La renovación cubre el hospedaje y cambios menores por un año."],["¿Cómo pago?","Con tarjeta en línea, o por transferencia si nos escribes por WhatsApp."]],
+  eyeK:"Contacto",kTitle:"Cuéntanos qué <em>necesitas</em>",kLead:"Llena estos datos y se abre WhatsApp con tu mensaje listo para enviar.",
+  fName:"Tu nombre",fBiz:"Negocio o profesión",fSvc:"Servicio de interés",fMsg:"Mensaje (opcional)",fSend:"Enviar por WhatsApp",fOther:"No estoy segura/o, quiero asesoría",
+  waMsg:"Hola, me interesa",waGen:"Hola, quiero información de sus servicios.",waHi:"Hola, soy",waFrom:"de",waWant:"Me interesa:"},
+ en:{navS:"Services",navH:"How it works",navA:"Assistant",navF:"FAQ",navC:"Contact",navBtn:"Get a quote",hq:"Your image speaks before you do ♡",
+  profT:"Design <span>|</span> Online presence · Assistance",profL:"I help businesses and professionals look polished online, with real human support and fast delivery.",profB1:"Message me",profB2:"See services",
+  profList:[["Personal attention","va"],["Tailored design","palette"],["Delivery in 24 to 72 h","bolt"],["Support over WhatsApp","heart"]],
+  dirT:"What I do",dirAll:"All",dirAll2:"See all",
+  circs:[["Resumes & LinkedIn","cv","prof"],["Landing + Stripe","web","pres"],["Digital cards","card","pres"],["Launch kits","gift","combo"],["Assistant","va","va"]],
+  abT:"About me",abB:"Meet me",abList:["Editorial and brand design","English and Spanish support","Delivery in 24 to 72 hours","A team you can delegate to"],
+  poT:"Helpful content",
+  posts:[["d","3 keys to a <em>professional</em> brand","",["Clear logo","Consistent colors","Quality photos"]],["ph","Your image <em>speaks first</em>","",[]],["b","LinkedIn profile checklist","",["Professional photo","Clear headline","Strong About","Featured links","Recommendations"]],["l","Why you need a landing page","trust · sales · 24/7",[]]],
+  vcT:"Virtual assistance",vcB:"Book now",vcList:["Email and calendar","Social media","Customer replies","Monthly report"],
+  stT:"Why choose us",stats:[["24–72 h","delivery"],["2","rounds of edits included"],["EN · ES","bilingual support"],["100%","online, no calls needed"]],
+  exT:"Sample work",
+  qbT:"Your business doesn't need to be perfect to start. It needs to <em>look the part</em>.",
+  vals:[["bolt","Speed","delivered in days"],["diamond","Image","that builds trust"],["heart","Human touch","start to finish"]],
+  follow:"Follow us",badge:"Design · Presence · Assistance · ",explore:"Explore services",kSig:"Let’s make it happen",
+  promo:"Now booking January · opening prices until "+CFG.promoHasta.en,
+  eyeH:"Design · Online presence · Assistance",
+  h1:"Look the part, <em>online.</em>",
+  sub:"Resumes, LinkedIn makeovers, landing pages with Stripe checkout, digital cards and virtual assistance. Real people, fast delivery, bilingual support.",
+  cta1:"See services",cta2:"See our work",
+  feat:[["Delivery in 24 to 72 h","clock"],["Tailored design","pen"],["Secure checkout","shield"],["English and Spanish","globe"]],
+  mockN:"Your brand",mock:"Coach · Consultant · Creator",mockMap:"Book a call",mockRev:"Leave a review",
+  t1a:"Order delivered",t1b:"Resume + LinkedIn",t2a:"New payment",t2b:"Stripe · Launch kit",
+  mq:["Resumes","LinkedIn makeovers","Landing pages","Stripe checkout","Digital business cards","Launch kits","Virtual assistance"],
+  eyeS:"Our services",sTitle:"Everything you need to <em>look the part</em>",
+  archs:[["prof","Career","Resumes and LinkedIn makeovers."],["pres","Online presence","Digital cards and landing pages."],["combo","Launch kits","Sell your digital product."],["va","Assistant","Hours of real, human support."]],
+  eyeC:"Catalog",cTitle2:"<em>Clear</em> prices, no surprises",
+  sLead:"Pick what you need, pay online and fill out a short form. We take it from there.",
+  sNote:"Prices in US dollars. Opening prices are for a limited time.",
+  tabs:{all:"All",pres:"Online presence",prof:"Career",combo:"Launch kits",va:"Assistant"},
+  cats:{pres:"Online presence",prof:"Career",combo:"Launch kit",va:"Assistant"},
+  buy:"Buy now",ask:"Order on WhatsApp",
+  eyeHow:"How it works",hTitle:"Four steps and <em>done</em>",hLead:"No calls, no waiting. Everything online.",
+  steps:[["Choose","Pick your service from the catalog."],["Pay","Secure card checkout with an instant receipt."],["Tell us","Fill out a short form with what we need."],["Receive","Delivered by email or WhatsApp, with 2 rounds of edits."]],
+  eyeA:"Virtual assistant",aTitle:"Hand off what <em>eats your day</em>",aLead:"I'm Brenda. My team and I handle your tasks during the hours you choose, with a monthly report.",photo:"Brenda · Founder",askVA:"I want an assistant",
+  eyeP:"Our work",pTitle:"What our work <em>looks like</em>",pLead:"Real templates with sample data.",
+  demos:[["Digital business card","Physical therapy clinic","https://claude.ai/artifact/9fNYwJUpkTCSyC9NtKbxDv","card"],["Landing page","Spa and wellness","https://claude.ai/artifact/JbfjU3fA8vppYaoeAykf6X","web"]],
+  eyeF:"FAQ",fTitle:"Questions we <em>hear most</em>",
+  faq:[["How long does it take?","Resumes and digital cards in 24 to 48 hours. Landing pages and launch kits in 3 to 5 business days after we receive your info."],["What do I need to send?","After checkout you'll get a short form for your service: your current resume, links, brand colors or product details."],["Can I ask for changes?","Yes. Every service includes 2 rounds of edits."],["Do you connect my own Stripe account?","Yes. You add us as a team member in your Stripe account, so you never share your password."],["How do I pay?","By card through our secure checkout."]],
+  eyeK:"Contact",kTitle:"Tell us what <em>you need</em>",kLead:"Fill this in and WhatsApp opens with your message ready to send.",
+  fName:"Your name",fBiz:"Business or profession",fSvc:"Service",fMsg:"Message (optional)",fSend:"Send on WhatsApp",fOther:"Not sure yet, I'd like advice",
+  waMsg:"Hi, I'm interested in",waGen:"Hi, I'd like information about your services.",waHi:"Hi, I'm",waFrom:"from",waWant:"I'm interested in:"}
+};
+
+const art = {
+  pres:'<svg viewBox="0 0 100 100" fill="none"><rect x="30" y="10" width="40" height="80" rx="9" fill="#fff"/><rect x="30" y="10" width="40" height="24" rx="9" fill="#6c8fb3"/><circle cx="50" cy="36" r="8" fill="#2b2f36" stroke="#fff" stroke-width="3"/><rect x="37" y="52" width="26" height="6" rx="3" fill="#dde2e8"/><rect x="37" y="62" width="26" height="6" rx="3" fill="#dde2e8"/><rect x="37" y="72" width="26" height="6" rx="3" fill="#dde2e8"/></svg>',
+  dis:'<svg viewBox="0 0 100 100" fill="none"><circle cx="38" cy="40" r="20" fill="#6c8fb3"/><circle cx="62" cy="40" r="20" fill="#a9c1da" fill-opacity=".85"/><circle cx="50" cy="60" r="20" fill="#fff" fill-opacity=".9"/><path d="M20 88h60" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  prof:'<svg viewBox="0 0 100 100" fill="none"><rect x="24" y="12" width="52" height="72" rx="6" fill="#fff"/><circle cx="40" cy="30" r="8" fill="#6c8fb3"/><rect x="52" y="25" width="16" height="4" rx="2" fill="#2b2f36"/><rect x="52" y="32" width="12" height="3" rx="1.5" fill="#aab3bf"/><rect x="32" y="46" width="36" height="3" rx="1.5" fill="#aab3bf"/><rect x="32" y="54" width="30" height="3" rx="1.5" fill="#aab3bf"/><rect x="32" y="62" width="34" height="3" rx="1.5" fill="#aab3bf"/><rect x="32" y="70" width="24" height="3" rx="1.5" fill="#aab3bf"/></svg>',
+  combo:'<svg viewBox="0 0 100 100" fill="none"><rect x="18" y="38" width="64" height="46" rx="6" fill="#fff"/><rect x="14" y="28" width="72" height="14" rx="4" fill="#6c8fb3"/><path d="M50 28v56" stroke="#a9c1da" stroke-width="6"/><path d="M50 28c-8-14-24-12-18-2 3 4 12 3 18 2zM50 28c8-14 24-12 18-2-3 4-12 3-18 2z" fill="#2b2f36"/></svg>',
+  va:'<svg viewBox="0 0 100 100" fill="none"><rect x="16" y="20" width="68" height="62" rx="8" fill="#fff"/><rect x="16" y="20" width="68" height="16" rx="8" fill="#6c8fb3"/><circle cx="32" cy="52" r="5" fill="#2b2f36"/><rect x="42" y="49" width="30" height="6" rx="3" fill="#dde2e8"/><circle cx="32" cy="68" r="5" fill="#a9c1da"/><rect x="42" y="65" width="22" height="6" rx="3" fill="#dde2e8"/></svg>',
+  card:'<svg viewBox="0 0 100 100" fill="none"><rect x="30" y="8" width="40" height="84" rx="9" fill="#fff"/><rect x="30" y="8" width="40" height="26" rx="9" fill="#6c8fb3"/><circle cx="50" cy="36" r="8" fill="#2b2f36" stroke="#fff" stroke-width="3"/><rect x="37" y="54" width="26" height="6" rx="3" fill="#dde2e8"/><rect x="37" y="64" width="26" height="6" rx="3" fill="#dde2e8"/><rect x="37" y="74" width="26" height="6" rx="3" fill="#25d366"/></svg>',
+  web:'<svg viewBox="0 0 100 100" fill="none"><rect x="10" y="18" width="80" height="62" rx="7" fill="#fff"/><rect x="10" y="18" width="80" height="12" rx="7" fill="#2b2f36"/><rect x="18" y="38" width="34" height="6" rx="3" fill="#2b2f36"/><rect x="18" y="48" width="26" height="4" rx="2" fill="#aab3bf"/><rect x="18" y="58" width="20" height="8" rx="4" fill="#6c8fb3"/><circle cx="70" cy="54" r="12" fill="#a9c1da"/></svg>'
+};
+
+/* ===== Textos del nuevo diseño ===== */
+Object.assign(T.es, {
+  flipF:"¿Qué incluye?", flipB:"Qué incluye", back:"Volver", dT:"Entrega", dN:"Nos mandas",
+  role:"Diseño y asistencia", navI:"Inicio", navW:"Trabajos", navCat:"Catálogo", navB:"Contenido", talk:"Hablemos",
+  avT:"Agenda abierta", avB:"Cotizar por WhatsApp", langT:"Idioma", follow:"Sígueme",
+  promoS:"Precios de apertura hasta el " + CFG.promoHasta.es,
+  hello:"Hola, soy Brenda · Click & Go Global",
+  h1:"Hago que tu negocio se vea <span class=\"g\">profesional</span>.",
+  lead:"Diseño, presencia digital y asistencia <span class=\"g\">con trato humano</span>.",
+  toolsT:"Herramientas con las que trabajo", fcA:"de entrega", fcB:"atención bilingüe",
+  sTitleN:"Servicios que <span class=\"g\">ofrezco</span>", seePrices:"Ver precios",
+  cTitleN:"Precios <span class=\"g\">claros</span>, sin sorpresas",
+  pTitleN:"Trabajos <span class=\"g\">destacados</span>", seeAll:"Ver más en Instagram",
+  prj:[["card","Tarjeta digital","Consultorio de fisioterapia","https://claude.ai/artifact/9fNYwJUpkTCSyC9NtKbxDv"],["web","Landing page","Spa y bienestar","https://claude.ai/artifact/JbfjU3fA8vppYaoeAykf6X"],["brand","Identidad visual","Click & Go Global","https://claude.ai/artifact/MthfvmdhD9KsaJGhuAfvfy"],["photo","Contenido para redes","Posts e historias","https://instagram.com/clickandgoglobal"]],
+  tagW:"Plantilla", tagB:"Marca", tagS:"Redes",
+  bar:[["bolt","24–72 h","de entrega"],["refresh","2 rondas","de cambios incluidas"],["globe","ES · EN","atención bilingüe"],["shield","100%","en línea y pago seguro"]],
+  hTitleN:"Cuatro pasos y <span class=\"g\">listo</span>",
+  photoR:"Fundadora · Click & Go Global",
+  aTitleN:"Delega lo que te <span class=\"g\">quita tiempo</span>",
+  eyeB:"Contenido útil", bTitleN:"Tips para que tu negocio <span class=\"g\">se vea mejor</span>",
+  fTitleN:"Lo que más nos <span class=\"g\">preguntan</span>",
+  kTitleN:"¡Trabajemos juntos!", infWa:"Escríbeme", locT:"Ubicación", loc:"CDMX · servicio en línea",
+  foot:"Diseño · Presencia digital · Asistencia"
+});
+Object.assign(T.en, {
+  flipF:"What's included?", flipB:"What's included", back:"Back", dT:"Delivery", dN:"You send",
+  role:"Design & assistance", navI:"Home", navW:"Work", navCat:"Catalog", navB:"Content", talk:"Let's talk",
+  avT:"Now booking", avB:"Get a quote", langT:"Language", follow:"Follow me",
+  promoS:"Opening prices until " + CFG.promoHasta.en,
+  hello:"Hi, I'm Brenda · Click & Go Global",
+  h1:"I make your business look <span class=\"g\">professional</span>.",
+  lead:"Design, online presence and assistance <span class=\"g\">with a human touch</span>.",
+  toolsT:"Tools I work with", fcA:"delivery", fcB:"bilingual support",
+  sTitleN:"Services I <span class=\"g\">offer</span>", seePrices:"See prices",
+  cTitleN:"<span class=\"g\">Clear</span> prices, no surprises",
+  pTitleN:"Featured <span class=\"g\">work</span>", seeAll:"More on Instagram",
+  prj:[["card","Digital business card","Physical therapy clinic","https://claude.ai/artifact/9fNYwJUpkTCSyC9NtKbxDv"],["web","Landing page","Spa and wellness","https://claude.ai/artifact/JbfjU3fA8vppYaoeAykf6X"],["brand","Visual identity","Click & Go Global","https://claude.ai/artifact/MthfvmdhD9KsaJGhuAfvfy"],["photo","Social content","Posts and stories","https://instagram.com/clickandgoglobal"]],
+  tagW:"Template", tagB:"Brand", tagS:"Social",
+  bar:[["bolt","24–72 h","delivery"],["refresh","2 rounds","of edits included"],["globe","EN · ES","bilingual support"],["shield","100%","online, secure checkout"]],
+  hTitleN:"Four steps and <span class=\"g\">done</span>",
+  photoR:"Founder · Click & Go Global",
+  aTitleN:"Hand off what <span class=\"g\">eats your day</span>",
+  eyeB:"Helpful content", bTitleN:"Tips to help your business <span class=\"g\">look better</span>",
+  fTitleN:"Questions we <span class=\"g\">hear most</span>",
+  kTitleN:"Let's work together!", infWa:"Message me", locT:"Location", loc:"Mexico City · remote",
+  foot:"Design · Online presence · Assistance"
+});
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waLink = msg => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const waIc = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const S = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const I = {
+  home: S('<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'),
+  grid: S('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'),
+  tag: S('<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.5"/>'),
+  folder: S('<path d="M3.5 6.5a1 1 0 0 1 1-1h5l2 2.5h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/>'),
+  user: S('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>'),
+  doc: S('<path d="M6 2.5h9l4 4V21H6z"/><path d="M9 11h7M9 14.5h7M9 18h4"/>'),
+  help: S('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'),
+  mail: S('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>'),
+  card: S('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="12" cy="8.5" r="2"/><path d="M9.5 13h5M9.5 16h5"/>'),
+  web: S('<rect x="2.5" y="4" width="19" height="15" rx="2"/><path d="M2.5 8h19M6 12h6M6 15h4"/>'),
+  palette: S('<path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.3-1.6-1.3-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>'),
+  cv: S('<path d="M6 2.5h9l4 4V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21z"/><circle cx="10.5" cy="9" r="2"/><path d="M8.5 13.5h7M8.5 16.5h7M8.5 19h4"/>'),
+  va: S('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/><path d="M4 10V9a8 8 0 0 1 16 0v1"/>'),
+  gift: S('<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8z"/>'),
+  check: S('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.5L16 9.5"/>', 'stroke-width="1.8"'),
+  bolt: S('<path d="M13 2.5L4.5 13.5H11L10 21.5l8.5-11H12z"/>'),
+  refresh: S('<path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v3h3M4 13a8 8 0 0 0 14.5 4.5M20 20v-3h-3"/>'),
+  globe: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'),
+  shield: S('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+  diamond: S('<path d="M6 3.5h12l3.5 5L12 20.5 2.5 8.5z"/><path d="M2.5 8.5h19M9 3.5l3 17 3-17"/>'),
+  heart: S('<path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/>'),
+  arrow: S('<path d="M5 12h14M13 6l6 6-6 6"/>', 'stroke-width="2"'),
+  ext: S('<path d="M7 17L17 7M9 7h8v8"/>', 'stroke-width="2"')
+};
+const catIcon = {pres:"card", dis:"palette", prof:"cv", combo:"gift", va:"va"};
+const tools = [["Canva",'<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/>'],["Stripe",'<path d="M15.5 8.5c-.8-.6-2-1-3.3-1-1.8 0-3 .9-3 2.2 0 3 6.6 1.8 6.6 5 0 1.4-1.3 2.3-3.3 2.3-1.5 0-2.8-.5-3.8-1.2"/>'],["WhatsApp Business",'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/>'],["Google",'<path d="M20 12.2h-8v3h4.6A5 5 0 1 1 15.4 8l2.1-2.1A8 8 0 1 0 20 12.2z"/>'],["LinkedIn",'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2.9 2.2 2.5v3"/>']];
+
+let lang = "es", tab = "all";
+try { const s = localStorage.getItem("cgg-lang"); if (s === "en" || s === "es") lang = s; } catch(e) {}
+if (location.hash === "#en") lang = "en";
+const money = (n, l) => l === "es" ? "$" + n.toLocaleString("es-MX") : "US$" + n.toLocaleString("en-US");
+const reduce = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
+}, {threshold:.12, rootMargin:"0px 0px -40px 0px"}) : null;
+const watch = () => document.querySelectorAll(".rv:not(.vis), .steps:not(.vis), .p:not(.vis)").forEach(el => io ? io.observe(el) : el.classList.add("vis"));
+
+function list() { return P.filter(p => p.m === (lang === "es" ? "mx" : "intl")); }
+
+function renderGrid() {
+  const t = T[lang], L = list();
+  const cats = ["all", ...new Set(L.map(p => p.cat))];
+  if (!cats.includes(tab)) tab = "all";
+  $("tabs").innerHTML = cats.map(c => `<button type="button" data-c="${c}" aria-pressed="${c === tab}">${esc(t.tabs[c] || c)}</button>`).join("");
+  $("grid").innerHTML = L.filter(p => tab === "all" || p.cat === tab).map((p, i) => {
+    const [name, desc] = p[lang];
+    const unit = p.u && p.u[lang] ? `<small>${esc(p.u[lang])}</small>` : "";
+    const href = p.stripe || waLink(`${t.waMsg}: ${name} (${money(p.l, lang)})`);
+    const off = Math.round((1 - p.l / p.r) * 100);
+    const icn = I[p.cat === "pres" && /land|stripe/.test(p.id) ? "web" : catIcon[p.cat] || "card"];
+    const d = (D[p.id] || {})[lang] || [[desc], "", ""];
+    const flipIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v3h3M4 13a8 8 0 0 0 14.5 4.5M20 20v-3h-3"/></svg>';
+    const order = `<a class="btn gr" href="${esc(href)}" target="_blank" rel="noopener">${p.stripe ? "" : waIc}${esc(p.stripe ? t.buy : t.ask)}</a>`;
+    return `<article class="p" style="transition-delay:${(i % 3) * 90}ms"><div class="fl">
+      <div class="fc2 fr"><div class="hd"><span class="ib">${icn}</span><span class="off">−${off}%</span></div><span class="cat">${esc(t.cats[p.cat])}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
+      <div class="pr"><b>${money(p.l, lang)}</b><s>${money(p.r, lang)}</s>${unit}</div>
+      <button type="button" class="flip" aria-expanded="false">${flipIc}${esc(t.flipF)}</button>${order}</div>
+      <div class="fc2 bk" aria-hidden="true"><div class="bh"><b>${esc(t.flipB)}</b><button type="button" class="x" aria-label="${esc(t.back)}" tabindex="-1">${flipIc}</button></div><h3>${esc(name)}</h3>
+      <ul>${d[0].map(x => `<li>${I.check}<span>${esc(x)}</span></li>`).join("")}</ul>
+      <div class="meta">${d[1] ? `<div><b>${esc(d[1])}</b>${esc(t.dT)}</div>` : ""}${d[2] ? `<div><b>${esc(t.dN)}</b>${esc(d[2])}</div>` : ""}</div>
+      <div class="pr" style="margin-top:6px"><b style="font-size:22px">${money(p.l, lang)}</b>${unit}</div>${order.replace('class="btn gr"', 'class="btn gr" tabindex="-1"')}</div>
+    </div></article>`;
+  }).join("");
+  watch();
+}
+
+function updateSend() {
+  const t = T[lang];
+  const n = $("fn").value.trim(), b = $("fb").value.trim(), s = $("fs").value, m = $("fm").value.trim();
+  let msg = n ? `${t.waHi} ${n}` : t.waGen;
+  if (n && b) msg += ` ${t.waFrom} ${b}`;
+  if (n) msg += ".";
+  if (s) msg += ` ${t.waWant} ${s}.`;
+  if (m) msg += ` ${m}`;
+  $("send").href = waLink(msg);
+}
+
+const navItems = [["inicio","home","navI"],["servicios","grid","navS"],["catalogo","tag","navCat"],["trabajos","folder","navW"],["asistente","user","navA"],["contenido","doc","navB"],["faq","help","navF"],["contacto","mail","navC"]];
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  $("les").setAttribute("aria-pressed", lang === "es"); $("len").setAttribute("aria-pressed", lang === "en");
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-h]").forEach(el => { el.innerHTML = t[el.dataset.h]; });
+  const cur = document.querySelector("#links a.on");
+  $("links").innerHTML = navItems.map(([id, ic, k]) => `<a href="#${id}" data-s="${id}">${I[ic]}<span>${esc(t[k])}</span></a>`).join("");
+  if (cur) { const a = $("links").querySelector(`[data-s="${cur.dataset.s}"]`); if (a) a.classList.add("on"); } else $("links").firstElementChild.classList.add("on");
+  $("tools").innerHTML = tools.map(([n, d]) => `<span>${S(d, 'stroke-width="1.7"')}${esc(n)}</span>`).join("");
+  $("svc").innerHTML = t.archs.map(([c, h, p], i) => `<button type="button" class="sc rv" style="transition-delay:${i * 100}ms" data-c="${c}"><span class="ib">${I[catIcon[c]]}</span><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="lm">${esc(c === "va" && lang === "es" ? t.navA : t.seePrices)} ${I.arrow}</span></button>`).join("");
+  renderGrid();
+  $("prj").innerHTML = t.prj.map(([k, b, s, h], i) => {
+    const th = k === "brand" ? `<div class="th" style="background:radial-gradient(circle at 30% 20%,#4d6d91,#2b2f36 70%)"><span class="wm">Click <i>&amp;</i> Go<small>GLOBAL</small></span>`
+      : k === "photo" ? `<div class="th"><img src="post.jpg" alt="" loading="lazy">`
+      : `<div class="th" style="background:${k === "card" ? "linear-gradient(150deg,#a9c1da,#4d6d91)" : "linear-gradient(150deg,#3a4049,#1a1d22)"}">${art[k]}`;
+    const tag = k === "brand" ? t.tagB : k === "photo" ? t.tagS : t.tagW;
+    return `<a class="pj rv" style="transition-delay:${i * 100}ms" href="${esc(h)}" target="_blank" rel="noopener">${th}<span class="go">${I.ext}</span></div><span class="tag">${esc(tag)}</span><b>${esc(b)}</b><span class="s">${esc(s)}</span></a>`;
+  }).join("");
+  $("bar").innerHTML = t.bar.map(([i, b, s]) => `<div>${I[i]}<span><b>${esc(b)}</b><small>${esc(s)}</small></span></div>`).join("");
+  $("steps").innerHTML = '<div class="ln"></div>' + t.steps.map(([h, p]) => `<div class="st"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  $("tasks").innerHTML = VA[lang].map(([b, s]) => `<li>${I.check}<span><b>${esc(b)}</b>${esc(s)}</span></li>`).join("");
+  $("plans").innerHTML = PLANS[lang].map(([h, s, l, r]) => `<div class="plan"><h3>${esc(h)}</h3><span>${esc(s)}</span><div class="pr"><b>${money(l, lang)}</b><s>${money(r, lang)}</s></div></div>`).join("");
+  $("vaBtn").href = waLink(`${t.waMsg}: ${t.eyeA}`);
+  $("track").innerHTML = t.posts.map(([k, h, sm, li]) => `<a class="po${k === "ph" ? " ph" : ""}" href="https://instagram.com/clickandgoglobal" target="_blank" rel="noopener">${k === "ph" ? '<img src="post.jpg" alt="" loading="lazy">' : '<span class="q">“</span>'}<b>${h}</b>${sm ? `<small>${esc(sm)}</small>` : ""}${li.length ? `<ul>${li.map(x => `<li>${I.check}${esc(x)}</li>`).join("")}</ul>` : ""}<span class="ft"><i>cg</i>@clickandgoglobal</span></a>`).join("")
+;
+  $("vals").innerHTML = t.vals.map(([i, b, x]) => `<div>${I[i] || ""}<b>${esc(b)}</b>${esc(x)}</div>`).join("");
+  $("faqs").innerHTML = t.faq.map(([q, a]) => `<details><summary>${esc(q)}<i></i></summary><p>${esc(a)}</p></details>`).join("");
+  $("fs").innerHTML = `<option value="">—</option>` + list().map(p => `<option>${esc(p[lang][0])}</option>`).join("") + `<option>${esc(t.fOther)}</option>`;
+  const wa = waLink(t.waGen);
+  $("float").innerHTML = waIc; $("float").href = wa;
+  $("sideWa").innerHTML = waIc; $("sideWa").href = wa;
+  $("infWa").querySelector("i").innerHTML = waIc; $("infWa").href = wa;
+  $("avBtn").href = wa;
+  updateSend();
+  watch();
+}
+
+/* eventos */
+const goCat = c => { tab = c; renderGrid(); $("catalogo").scrollIntoView({behavior: reduce() ? "auto" : "smooth"}); };
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".flip, .x"); if (!b) return;
+  const c = b.closest(".p"), on = !c.classList.contains("on");
+  c.classList.toggle("on", on);
+  c.querySelector(".flip").setAttribute("aria-expanded", on);
+  c.querySelector(".fr").setAttribute("aria-hidden", on); c.querySelector(".bk").setAttribute("aria-hidden", !on);
+  c.querySelectorAll(".fr a, .fr button").forEach(x => x.tabIndex = on ? -1 : 0);
+  c.querySelectorAll(".bk a, .bk button").forEach(x => x.tabIndex = on ? 0 : -1);
+  (on ? c.querySelector(".bk .x") : c.querySelector(".flip")).focus({preventScroll: true});
+});
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.c; renderGrid(); });
+$("svc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.c === "va" && lang === "es") $("asistente").scrollIntoView({behavior: reduce() ? "auto" : "smooth"}); else goCat(b.dataset.c); });
+$("form").addEventListener("input", updateSend);
+$("form").addEventListener("submit", e => e.preventDefault());
+const setLang = l => { lang = l; try { localStorage.setItem("cgg-lang", l); } catch(e) {} render(); };
+$("les").addEventListener("click", () => setLang("es"));
+$("len").addEventListener("click", () => setLang("en"));
+$("yr").textContent = new Date().getFullYear();
+
+/* menú móvil */
+const side = $("side"), scrim = $("scrim"), burger = $("burger");
+const menu = open => { side.classList.toggle("open", open); scrim.classList.toggle("on", open); burger.setAttribute("aria-expanded", open); };
+burger.addEventListener("click", () => menu(!side.classList.contains("open")));
+scrim.addEventListener("click", () => menu(false));
+$("links").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+
+/* carrusel */
+const track = $("track");
+const step = d => track.scrollBy({left: d * (track.firstElementChild ? track.firstElementChild.offsetWidth + 16 : 300), behavior: reduce() ? "auto" : "smooth"});
+$("prev").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+
+/* brillo que sigue el mouse */
+const spot = e => {
+  const c = e.target.closest(".p, .sc"); if (!c || e.pointerType !== "mouse") return;
+  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
+  if (c.classList.contains("p") && !reduce()) { c.style.setProperty("--ry", (x - .5) * 8 + "deg"); c.style.setProperty("--rx", (.5 - y) * 8 + "deg"); }
+};
+const unspot = e => { const c = e.target.closest(".p"); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); } };
+for (const id of ["grid", "svc"]) { $(id).addEventListener("pointermove", spot); $(id).addEventListener("pointerout", unspot); }
+$("bar").addEventListener("pointermove", e => { const r = $("bar").getBoundingClientRect(); $("bar").style.setProperty("--bx", (e.clientX - r.left) + "px"); });
+const cursor = $("cursor");
+if (!reduce()) addEventListener("pointermove", e => { if (e.pointerType === "mouse") cursor.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, {passive:true});
+
+/* menú activo según la sección */
+const spy = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) document.querySelectorAll("#links a").forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id));
+}, {rootMargin:"-40% 0px -55% 0px"}) : null;
+if (spy) navItems.forEach(([id]) => spy.observe($(id)));
+
+render();
+requestAnimationFrame(() => document.querySelectorAll(".hero .rv").forEach((el, i) => { el.style.transitionDelay = (i * 110) + "ms"; el.classList.add("vis"); }));
+}
+</script>
+</body>
+</html>
