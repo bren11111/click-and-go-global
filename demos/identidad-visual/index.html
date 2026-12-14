@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opciones de logo</title>
+<meta name="claude:search" content="Hoja de opciones de logo para una marca de servicios digitales y asistencia: una segunda ronda de cuatro variantes con selector de paleta y seis propuestas iniciales con su versión en fondo claro y oscuro, ícono pequeño y paleta de colores. Monogramas, logotipos con serif, ícono de cursor y firma manuscrita; también llamada propuesta de identidad o moodboard de logo.">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Italiana&family=Manrope:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0f1620);--card:light-dark(#fff,#18222f);--ink:light-dark(#1a2230,#e8edf3);--muted:light-dark(#5a6576,#a3afbf);--line:light-dark(#e3e8ef,#263243)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.in{max-width:1200px;margin:0 auto;padding:48px 20px 70px}
+h1{font:400 clamp(34px,5vw,52px)/1.05 "DM Serif Display",serif;margin:0}
+.lead{color:var(--muted);max-width:44em;margin:12px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px}
+.o{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.pv>div{display:grid;place-items:center;min-height:230px;padding:22px}
+.pv svg{width:100%;max-width:300px;height:auto}
+.dk svg{max-width:150px}
+.meta{padding:20px 22px;border-top:1px solid var(--line)}
+.meta h2{margin:0;font:600 18px Inter}
+.meta h2 span{color:var(--muted);font-weight:500}
+.meta p{margin:6px 0 14px;color:var(--muted);font-size:14.5px}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sw{display:flex;gap:6px}
+.sw i{width:26px;height:26px;border-radius:8px;border:1px solid var(--line)}
+.ic{display:flex;gap:8px;margin-left:auto;align-items:center}
+.ic span{font-size:12px;color:var(--muted)}
+.ic svg{width:34px;height:34px;border-radius:9px}
+.ic svg+svg{width:22px;height:22px;border-radius:6px}
+.sec{font:400 28px "DM Serif Display",serif;margin:44px 0 0}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tg button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 14px 0 8px;min-height:40px;font:500 14px Inter;cursor:pointer}
+.tg button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tg i{display:flex}.tg i b{width:14px;height:14px;border-radius:50%;margin-left:-4px;border:1px solid var(--line)}
+.note{margin-top:30px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="in">
+  <h1>Opciones de logo para Click and Go Global</h1>
+  <h2 class="sec">Ronda 3: la A en gris carbón, con otras tipografías</h2>
+  <p class="lead">Mismo diseño y colores que elegiste. Solo cambia la letra de "Click &amp; Go". Dime el número que más te guste.</p>
+  <div class="grid" id="g3"></div>
+  <h2 class="sec">Ronda 2: tus favoritas, la 2 y la 5</h2>
+  <p class="lead">Versiones afinadas de la 2 y la 5, más dos mezclas. Cambia la paleta con los botones para verlas en otros colores. Dime cuál y en qué paleta.</p>
+  <div class="tg" id="tg" role="group" aria-label="Paleta"></div>
+  <div class="grid" id="g2"></div>
+  <h2 class="sec">Ronda 1</h2>
+  <p class="lead">Seis direcciones distintas. Cada una se muestra en fondo claro, en fondo oscuro, como ícono pequeño (para la foto de perfil y la pestaña del navegador) y con su paleta. Dime cuál te gusta o qué combinar, por ejemplo "el diseño de la 3 con los colores de la 5".</p>
+  <div class="grid" id="g"></div>
+  <p class="note">Son bocetos para elegir dirección. La opción ganadora se ajusta y se entrega en PNG, SVG y PDF para redes, landing e impresión.</p>
+</div>
+<script>
+{
+const O = [
+ {n:"1. Monograma clásico", d:"Iniciales C y G entrelazadas en un círculo fino. Elegante y atemporal, como de firma de abogados o consultoría.",
+  pal:["#1b2f4b","#b89b72","#f7f4ef"], light:"#f7f4ef", dark:"#1b2f4b",
+  logo:(a,b,c)=>`<svg viewBox="0 0 320 120"><circle cx="60" cy="60" r="48" fill="none" stroke="${b}" stroke-width="1.5"/><text x="60" y="76" text-anchor="middle" font-family="Cormorant Garamond" font-weight="500" font-size="48" fill="${a}">C<tspan dx="-6" font-style="italic" fill="${b}">G</tspan></text><text x="128" y="62" font-family="Cormorant Garamond" font-weight="600" font-size="30" fill="${a}">Click and Go</text><text x="129" y="84" font-family="Montserrat" font-weight="500" font-size="10.5" letter-spacing="6" fill="${b}">GLOBAL</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><circle cx="50" cy="50" r="36" fill="none" stroke="${b}" stroke-width="2"/><text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond" font-size="38" fill="${c}">C<tspan dx="-5" font-style="italic" fill="${b}">G</tspan></text></svg>`},
+ {n:"2. Editorial serif", d:"Solo tipografía, con el \"&\" en cursiva como detalle. Combina con el estilo de tu landing.",
+  pal:["#1a2230","#2f5d8c","#ffffff"], light:"#ffffff", dark:"#1a2230",
+  logo:(a,b,c)=>`<svg viewBox="0 0 320 120"><text x="160" y="66" text-anchor="middle" font-family="DM Serif Display" font-size="44" fill="${a}">Click <tspan font-style="italic" fill="${b}">&amp;</tspan> Go</text><line x1="96" y1="86" x2="128" y2="86" stroke="${b}" stroke-width="1"/><text x="160" y="90" text-anchor="middle" font-family="Inter" font-weight="500" font-size="10" letter-spacing="7" fill="${a}">GLOBAL</text><line x1="192" y1="86" x2="224" y2="86" stroke="${b}" stroke-width="1"/></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><text x="50" y="68" text-anchor="middle" font-family="DM Serif Display" font-style="italic" font-size="62" fill="${c}">&amp;</text></svg>`},
+ {n:"3. Cursor y globo", d:"Un cursor (el clic) sobre un globo de líneas (lo global). Moderno y fácil de reconocer en tamaño pequeño.",
+  pal:["#1b2f4b","#3f7cc0","#e8eff7"], light:"#ffffff", dark:"#1b2f4b",
+  logo:(a,b,c)=>`<svg viewBox="0 0 320 120"><circle cx="58" cy="60" r="40" fill="none" stroke="${a}" stroke-width="3"/><ellipse cx="58" cy="60" rx="17" ry="40" fill="none" stroke="${a}" stroke-width="2"/><line x1="18" y1="60" x2="98" y2="60" stroke="${a}" stroke-width="2"/><path d="M70 62 L70 104 L80 94 L88 110 L95 107 L87 91 L101 91 Z" fill="${b}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><text x="118" y="64" font-family="Montserrat" font-weight="700" font-size="28" fill="${a}">click&amp;go</text><text x="119" y="86" font-family="Montserrat" font-weight="300" font-size="15" letter-spacing="5" fill="${b}">global</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><circle cx="44" cy="44" r="26" fill="none" stroke="${c}" stroke-width="3"/><ellipse cx="44" cy="44" rx="11" ry="26" fill="none" stroke="${c}" stroke-width="2"/><line x1="18" y1="44" x2="70" y2="44" stroke="${c}" stroke-width="2"/><path d="M54 50 L54 82 L62 74 L68 86 L74 83 L68 71 L79 71 Z" fill="${b}" stroke="${a}" stroke-width="3" stroke-linejoin="round"/></svg>`},
+ {n:"4. Arco", d:"Un arco como el de las fotos de tu landing, con la C dentro. Suave, femenino y profesional.",
+  pal:["#3d4a5c","#a7b8c9","#f2efe9"], light:"#f2efe9", dark:"#3d4a5c",
+  logo:(a,b,c)=>`<svg viewBox="0 0 320 120"><path d="M22 106 V56 a34 34 0 0 1 68 0 V106 Z" fill="${b}" fill-opacity=".35" stroke="${a}" stroke-width="2"/><text x="56" y="92" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="46" fill="${a}">c</text><circle cx="56" cy="40" r="4" fill="${a}"/><text x="108" y="62" font-family="Playfair Display" font-weight="500" font-size="28" fill="${a}">Click and Go</text><text x="109" y="85" font-family="Montserrat" font-weight="500" font-size="10.5" letter-spacing="6" fill="${a}" fill-opacity=".7">GLOBAL</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${c}"/><path d="M26 86 V46 a24 24 0 0 1 48 0 V86 Z" fill="${b}" fill-opacity=".45" stroke="${a}" stroke-width="2.5"/><text x="50" y="76" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="36" fill="${a}">c</text></svg>`},
+ {n:"5. Minimalista moderno", d:"Todo en minúsculas con un punto de acento que hace de \"clic\". Limpio, tecnológico sin ser frío.",
+  pal:["#2b2f36","#6c8fb3","#eceff3"], light:"#eceff3", dark:"#2b2f36",
+  logo:(a,b,c)=>`<svg viewBox="0 0 320 120"><text x="40" y="70" font-family="Montserrat" font-weight="500" font-size="36" letter-spacing="-1" fill="${a}">clickandgo</text><circle cx="250" cy="44" r="7" fill="${b}"/><text x="41" y="94" font-family="Montserrat" font-weight="300" font-size="13" letter-spacing="8" fill="${a}">GLOBAL</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><text x="44" y="66" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="44" fill="${c}">cg</text><circle cx="78" cy="34" r="6" fill="${b}"/></svg>`},
+ {n:"6. Firma", d:"Tu marca como firma escrita a mano. Muy personal, ideal si tu cara y tu nombre son parte de la marca.",
+  pal:["#4a4038","#c2a27a","#faf7f2"], light:"#faf7f2", dark:"#4a4038",
+  logo:(a,b,c)=>`<svg viewBox="0 0 320 120"><text x="160" y="70" text-anchor="middle" font-family="Allura" font-size="58" fill="${a}">Click and Go</text><text x="160" y="96" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="10.5" letter-spacing="8" fill="${b}">GLOBAL</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${c}"/><circle cx="50" cy="50" r="38" fill="none" stroke="${b}" stroke-width="1.5"/><text x="50" y="66" text-anchor="middle" font-family="Allura" font-size="50" fill="${a}">CG</text></svg>`}
+];
+
+const F = [
+ ["1. DM Serif Display", "La actual: serif editorial con mucho contraste.", "DM Serif Display", 400, 46, "Inter"],
+ ["2. Cormorant Garamond", "Clásica y delgada, muy elegante y de lujo discreto.", "Cormorant Garamond", 600, 52, "Montserrat"],
+ ["3. Playfair Display", "Serif de revista, femenina y sofisticada.", "Playfair Display", 500, 44, "Montserrat"],
+ ["4. Bodoni Moda", "Estilo de moda y lujo, trazos muy finos.", "Bodoni Moda", 500, 44, "Montserrat"],
+ ["5. Italiana", "Delgada y aireada, minimalista y elegante.", "Italiana", 400, 50, "Montserrat"],
+ ["6. Montserrat", "Sans moderna, la de la opción 5. El \"&\" queda en serif cursiva para no perder el detalle.", "Montserrat", 500, 40, "Montserrat", "DM Serif Display"],
+ ["7. Manrope", "Sans geométrica y amigable, muy limpia.", "Manrope", 700, 40, "Manrope", "Playfair Display"],
+ ["8. Allura", "Firma escrita a mano, la de la opción 6.", "Allura", 400, 62, "Montserrat", "Allura"]
+];
+const [ca, cb, cc] = ["#2b2f36", "#6c8fb3", "#eceff3"];
+const la = (f, a, b) => {
+  const [, , fam, w, size, sub, amp] = f;
+  const af = amp || fam;
+  return `<svg viewBox="0 0 320 120"><text x="160" y="68" text-anchor="middle" font-family="${fam}" font-weight="${w}" font-size="${size}" fill="${a}">Click <tspan font-family="${af}" font-style="${af === "Allura" ? "normal" : "italic"}" fill="${b}">&amp;</tspan> Go</text><line x1="92" y1="89" x2="126" y2="89" stroke="${b}"/><text x="160" y="93" text-anchor="middle" font-family="${sub}" font-weight="500" font-size="10" letter-spacing="7" fill="${a}">GLOBAL</text><line x1="194" y1="89" x2="228" y2="89" stroke="${b}"/></svg>`;
+};
+const li = (f) => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${ca}"/><text x="50" y="70" text-anchor="middle" font-family="${f[6] || f[2]}" font-style="${(f[6] || f[2]) === "Allura" ? "normal" : "italic"}" font-size="${(f[6] || f[2]) === "Allura" ? 80 : 62}" fill="${cc}">&amp;</text></svg>`;
+document.getElementById("g3").innerHTML = F.map(f => `<article class="o"><div class="pv"><div style="background:${cc}">${la(f, ca, cb)}</div><div class="dk" style="background:${ca}">${la(f, cc, cb)}</div></div>
+  <div class="meta"><h2>${f[0]}</h2><p>${f[1]}</p><div class="row"><div class="sw">${[ca, cb, cc].map(x => `<i style="background:${x}"></i>`).join("")}</div><span style="font-size:12px;color:var(--muted)">Gris carbón</span><div class="ic"><span>Ícono</span>${li(f)}${li(f)}</div></div></div></article>`).join("");
+
+const PAL = [
+ ["Azul marino", ["#1b2f4b","#2f5d8c","#ffffff"], "#ffffff"],
+ ["Gris carbón", ["#2b2f36","#6c8fb3","#eceff3"], "#eceff3"],
+ ["Azul y arena", ["#1f2d40","#b89b72","#f7f4ef"], "#f7f4ef"],
+ ["Pizarra suave", ["#3d4a5c","#8fb4dc","#f4f6f9"], "#f4f6f9"]
+];
+const V = [
+ {n:"A. La 2 afinada", d:"Serif editorial con el \"&\" en cursiva de color y GLOBAL entre líneas finas. Elegante y con personalidad.",
+  logo:(a,b)=>`<svg viewBox="0 0 320 120"><text x="160" y="66" text-anchor="middle" font-family="DM Serif Display" font-size="46" fill="${a}">Click <tspan font-style="italic" fill="${b}">&amp;</tspan> Go</text><line x1="92" y1="87" x2="126" y2="87" stroke="${b}"/><text x="160" y="91" text-anchor="middle" font-family="Inter" font-weight="500" font-size="10" letter-spacing="7" fill="${a}">GLOBAL</text><line x1="194" y1="87" x2="228" y2="87" stroke="${b}"/></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><text x="50" y="70" text-anchor="middle" font-family="DM Serif Display" font-style="italic" font-size="64" fill="${c}">&amp;</text></svg>`},
+ {n:"B. La 5 afinada", d:"Minúsculas limpias y un punto final de color que representa el clic. Moderno y fácil de leer en cualquier tamaño.",
+  logo:(a,b)=>`<svg viewBox="0 0 320 120"><text x="160" y="68" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="38" letter-spacing="-1.2" fill="${a}">clickandgo<tspan fill="${b}" font-weight="700" dx="2">.</tspan></text><text x="160" y="93" text-anchor="middle" font-family="Montserrat" font-weight="300" font-size="12.5" letter-spacing="9.6" fill="${a}">GLOBAL</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><text x="50" y="64" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="42" letter-spacing="-1" fill="${c}">cg<tspan fill="${b}" font-weight="700">.</tspan></text></svg>`},
+ {n:"C. Mezcla moderna", d:"Base minimalista de la 5 con el \"&\" serif en cursiva de la 2 como único detalle elegante.",
+  logo:(a,b)=>`<svg viewBox="0 0 320 120"><text x="160" y="68" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="38" letter-spacing="-1" fill="${a}">click<tspan font-family="DM Serif Display" font-style="italic" font-weight="400" font-size="44" fill="${b}" dx="3" dy="1">&amp;</tspan><tspan dx="3" dy="-1">go</tspan></text><text x="160" y="93" text-anchor="middle" font-family="Montserrat" font-weight="300" font-size="12" letter-spacing="9" fill="${a}">GLOBAL</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><text x="50" y="64" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="34" fill="${c}">c<tspan font-family="DM Serif Display" font-style="italic" font-weight="400" font-size="40" fill="${b}">&amp;</tspan>g</text></svg>`},
+ {n:"D. Mezcla editorial", d:"Serif de la 2 con el punto final de color de la 5. Clásico con un guiño moderno.",
+  logo:(a,b)=>`<svg viewBox="0 0 320 120"><text x="160" y="66" text-anchor="middle" font-family="DM Serif Display" font-size="46" fill="${a}">Click &amp; Go<tspan fill="${b}" dx="2">.</tspan></text><text x="160" y="91" text-anchor="middle" font-family="Montserrat" font-weight="300" font-size="12" letter-spacing="9.4" fill="${a}">GLOBAL</text></svg>`,
+  icon:(a,b,c)=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><text x="50" y="67" text-anchor="middle" font-family="DM Serif Display" font-size="50" fill="${c}">CG<tspan fill="${b}">.</tspan></text></svg>`}
+];
+let pi = 0;
+function r2() {
+  const [nm, [a, b, c], lt] = PAL[pi];
+  document.getElementById("tg").innerHTML = PAL.map(([n, p], i) => `<button type="button" data-i="${i}" aria-pressed="${i === pi}"><i>${p.map(x => `<b style="background:${x}"></b>`).join("")}</i>${n}</button>`).join("");
+  document.getElementById("g2").innerHTML = V.map(v => `<article class="o"><div class="pv"><div style="background:${lt}">${v.logo(a, b)}</div><div class="dk" style="background:${a}">${v.logo(c, c === "#ffffff" ? "#8fb4dc" : b)}</div></div>
+  <div class="meta"><h2>${v.n} <span>· ${nm}</span></h2><p>${v.d}</p><div class="row"><div class="sw">${[a, b, c].map(x => `<i style="background:${x}" title="${x}"></i>`).join("")}</div><span style="font-size:12px;color:var(--muted)">${[a, b, c].join(" · ")}</span><div class="ic"><span>Ícono</span>${v.icon(a, b, c)}${v.icon(a, b, c)}</div></div></div></article>`).join("");
+}
+document.getElementById("tg").addEventListener("click", e => { const t = e.target.closest("button"); if (!t) return; pi = +t.dataset.i; r2(); });
+r2();
+
+document.getElementById("g").innerHTML = O.map(o => {
+  const [a, b, c] = o.pal;
+  return `<article class="o"><div class="pv"><div style="background:${o.light}">${o.logo(a, b, c)}</div><div class="dk" style="background:${o.dark}">${o.logo(c, b, a)}</div></div>
+  <div class="meta"><h2>${o.n}</h2><p>${o.d}</p><div class="row"><div class="sw">${o.pal.map(x => `<i style="background:${x}" title="${x}"></i>`).join("")}</div><span style="font-size:12px;color:var(--muted)">${o.pal.join(" · ")}</span><div class="ic"><span>Ícono</span>${o.icon(a, b, c)}${o.icon(a, b, c)}</div></div></div></article>`;
+}).join("");
+}
+</script>
+</body>
+</html>
