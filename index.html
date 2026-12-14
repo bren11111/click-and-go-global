@@ -574,7 +574,9 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    Si stripe está vacío, el botón abre WhatsApp con el producto ya escrito. */
 const CFG = {
   whatsapp: "525548084046",
-  promoHasta: { es: "31 de enero", en: "January 31" }
+  promoHasta: { es: "31 de enero", en: "January 31" },
+  // ID del Pixel de Meta (Administrador de eventos). Vacío = no se carga.
+  metaPixel: ""
 };
 
 const P = [
@@ -851,7 +853,7 @@ function renderGrid() {
     const icn = I[p.cat === "pres" && /land|stripe/.test(p.id) ? "web" : catIcon[p.cat] || "card"];
     const d = (D[p.id] || {})[lang] || [[desc], "", ""];
     const flipIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v3h3M4 13a8 8 0 0 0 14.5 4.5M20 20v-3h-3"/></svg>';
-    const order = `<a class="btn gr" href="${esc(href)}" target="_blank" rel="noopener">${p.stripe ? "" : waIc}${esc(p.stripe ? t.buy : t.ask)}</a>`;
+    const order = `<a class="btn gr" data-pid="${esc(p.id)}" data-val="${p.l}" data-cur="${p.m === "intl" ? "USD" : "MXN"}" data-name="${esc(name)}" href="${esc(href)}" target="_blank" rel="noopener">${p.stripe ? "" : waIc}${esc(p.stripe ? t.buy : t.ask)}</a>`;
     return `<article class="p" style="transition-delay:${(i % 3) * 90}ms"><div class="fl">
       <div class="fc2 fr"><div class="hd"><span class="ib">${icn}</span><span class="off">−${off}%</span></div><span class="cat">${esc(t.cats[p.cat])}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
       <div class="pr"><b>${money(p.l, lang)}</b><s>${money(p.r, lang)}</s>${unit}</div>
@@ -972,6 +974,27 @@ if (spy) navItems.forEach(([id]) => spy.observe($(id)));
 
 render();
 requestAnimationFrame(() => document.querySelectorAll(".hero .rv").forEach((el, i) => { el.style.transitionDelay = (i * 110) + "ms"; el.classList.add("vis"); }));
+
+/* ===== Pixel de Meta: PageView, ViewContent (voltear tarjeta), InitiateCheckout (Stripe), Contact (WhatsApp) ===== */
+(function () {
+  const id = (CFG.metaPixel || "").trim();
+  if (!/^\d{6,20}$/.test(id)) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', id);
+  fbq('track', 'PageView');
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a) {
+      const h = a.getAttribute('href') || '';
+      const data = a.dataset.pid ? { content_ids: [a.dataset.pid], content_name: a.dataset.name, value: +a.dataset.val, currency: a.dataset.cur } : {};
+      if (h.indexOf('buy.stripe.com') > -1) fbq('track', 'InitiateCheckout', data);
+      else if (h.indexOf('wa.me') > -1) fbq('track', 'Contact', data);
+      return;
+    }
+    const card = e.target.closest && e.target.closest('article.p');
+    if (card) { const b = card.querySelector('a[data-pid]'); if (b) fbq('track', 'ViewContent', { content_ids: [b.dataset.pid], content_name: b.dataset.name, value: +b.dataset.val, currency: b.dataset.cur }); }
+  }, true);
+})();
 }
 </script>
 </body>
